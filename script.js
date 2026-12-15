@@ -8,7 +8,7 @@
   const $ = (s, ctx = document) => ctx.querySelector(s);
   const $$ = (s, ctx = document) => [...ctx.querySelectorAll(s)];
 
-  // Sinkronisasi nama & tautan Roblox dari site-config.js
+  // 1. Sinkronisasi site-config.js
   const heroName = $('#hero-name');
   if (heroName && config.name && config.name.trim()) {
     heroName.textContent = config.name.trim().toUpperCase();
@@ -24,18 +24,18 @@
   };
 
   const robloxHref = safeUrl(config.robloxUrl) || 'https://roblox-prabbbz.vercel.app/';
-  ['#roblox-thumb-link', '#roblox-proj-url', '#roblox-contact-link', '#cta-link'].forEach((sel) => {
+  ['#hero-roblox-btn', '#roblox-launch-btn', '#roblox-contact-link', '#cta-link'].forEach((sel) => {
     const el = $(sel);
     if (el) el.href = robloxHref;
   });
-  const projUrlLabel = $('#roblox-proj-url');
-  if (projUrlLabel) {
+  const rbxLinkText = $('#roblox-contact-link');
+  if (rbxLinkText) {
     try {
-      projUrlLabel.textContent = new URL(robloxHref).host + ' ↗';
+      rbxLinkText.textContent = new URL(robloxHref).host;
     } catch (_) {}
   }
 
-  // Teks PORTFOLIO selalu pas selebar halaman
+  // 2. Giant PORTFOLIO typography auto-fit
   const giant = $('#giant');
   const fit = () => {
     if (!giant) return;
@@ -46,7 +46,7 @@
   addEventListener('resize', fit);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 
-  // Video latar: selalu diputar dan diulang otomatis
+  // 3. Hero Video Autoplay Guard
   const video = $('.hero-video');
   if (video) {
     video.muted = true;
@@ -68,66 +68,153 @@
     setInterval(go, 2000);
   }
 
-  // Tahun otomatis & jam lokal Indonesia (WIB)
+  // 4. Ambient Particle Network Canvas
+  const canvas = $('#bg-canvas');
+  if (canvas && !reduce) {
+    const ctx = canvas.getContext('2d');
+    let w = 0, h = 0;
+    const mouse = { x: -999, y: -999 };
+    const resizeCanvas = () => {
+      w = canvas.width = innerWidth;
+      h = canvas.height = innerHeight;
+    };
+    resizeCanvas();
+    addEventListener('resize', resizeCanvas);
+    if (fine) {
+      addEventListener('pointermove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+        root.style.setProperty('--cx', e.clientX + 'px');
+        root.style.setProperty('--cy', e.clientY + 'px');
+      }, { passive: true });
+    }
+
+    const count = Math.min(42, Math.floor(innerWidth / 34));
+    const pts = Array.from({ length: count }, () => ({
+      x: Math.random() * innerWidth,
+      y: Math.random() * innerHeight,
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: (Math.random() - 0.5) * 0.35,
+      r: Math.random() * 1.6 + 0.6
+    }));
+
+    const drawCanvas = () => {
+      if (!document.hidden) {
+        ctx.clearRect(0, 0, w, h);
+        for (let i = 0; i < pts.length; i++) {
+          const p = pts[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > w) p.vx *= -1;
+          if (p.y < 0 || p.y > h) p.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255, 42, 56, 0.45)';
+          ctx.fill();
+
+          const dxm = p.x - mouse.x;
+          const dym = p.y - mouse.y;
+          const distM = Math.hypot(dxm, dym);
+          if (distM < 170) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.strokeStyle = `rgba(255, 42, 56, ${(1 - distM / 170) * 0.28})`;
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+
+          for (let j = i + 1; j < pts.length; j++) {
+            const p2 = pts[j];
+            const d = Math.hypot(p.x - p2.x, p.y - p2.y);
+            if (d < 130) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.strokeStyle = `rgba(255, 255, 255, ${(1 - d / 130) * 0.06})`;
+              ctx.lineWidth = 0.6;
+              ctx.stroke();
+            }
+          }
+        }
+      }
+      requestAnimationFrame(drawCanvas);
+    };
+    requestAnimationFrame(drawCanvas);
+  }
+
+  // 5. Tahun & Jam Lokal WIB
   const year = $('#current-year');
   if (year) year.textContent = String(new Date().getFullYear());
 
   const clock = $('#live-clock');
   if (clock) {
-    const updateClock = () => {
+    const tickClock = () => {
       try {
-        const now = new Intl.DateTimeFormat('id-ID', {
+        const str = new Intl.DateTimeFormat('id-ID', {
           timeZone: 'Asia/Jakarta',
           hour: '2-digit',
           minute: '2-digit',
           second: '2-digit',
           hour12: false
         }).format(new Date()).replace(/\./g, ':');
-        clock.textContent = now + ' WIB';
+        clock.textContent = str + ' WIB';
       } catch (_) {
         clock.textContent = 'WIB ONLINE';
       }
     };
-    updateClock();
-    setInterval(updateClock, 1000);
+    tickClock();
+    setInterval(tickClock, 1000);
   }
 
-  // Scroll progress bar & sticky topbar state
+  // 6. Scroll Progress, Sticky Header & Active Section Nav
   const progress = $('#scroll-progress');
   const topbar = $('#topbar');
-  const updateScrollUI = () => {
-    const maxScroll = document.documentElement.scrollHeight - innerHeight;
-    if (progress && maxScroll > 0) {
-      progress.style.transform = `scaleX(${Math.min(1, Math.max(0, scrollY / maxScroll))})`;
+  const onScroll = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    if (progress && max > 0) {
+      progress.style.transform = `scaleX(${Math.min(1, Math.max(0, scrollY / max))})`;
     }
-    if (topbar) {
-      topbar.classList.toggle('is-scrolled', scrollY > 28);
-    }
+    if (topbar) topbar.classList.toggle('is-scrolled', scrollY > 24);
   };
-  updateScrollUI();
-  addEventListener('scroll', updateScrollUI, { passive: true });
+  onScroll();
+  addEventListener('scroll', onScroll, { passive: true });
 
-  // Navigasi aktif saat scroll
   const navLinks = $$('.tb-nav a');
-  const watchedSections = ['projects', 'about', 'contact'].map((id) => document.getElementById(id)).filter(Boolean);
-  if ('IntersectionObserver' in window && navLinks.length && watchedSections.length) {
+  const sections = ['home', 'projects', 'about', 'workflow', 'contact']
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
+  if ('IntersectionObserver' in window && navLinks.length) {
     const navIO = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
-        const id = entry.target.id;
-        navLinks.forEach((a) => a.classList.toggle('is-active', a.dataset.nav === id));
+        navLinks.forEach((a) => a.classList.toggle('is-active', a.dataset.nav === entry.target.id));
       });
     }, { rootMargin: '-35% 0px -50% 0px' });
-    watchedSections.forEach((sec) => navIO.observe(sec));
+    sections.forEach((s) => navIO.observe(s));
   }
 
-  // Kontak dari site-config.js + tombol salin email
+  // 7. Kontak Dinamis & Copy Buttons
   const rows = $('#contact-rows');
   const cta = $('#cta-link');
+  const bindCopy = (btn, val) => {
+    btn.addEventListener('click', () => {
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(val).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = 'TERSALIN ✓';
+        setTimeout(() => { btn.textContent = orig; }, 1800);
+      }).catch(() => {});
+    });
+  };
+  $$('.copy-btn').forEach((btn) => bindCopy(btn, btn.dataset.copy || ''));
+
   const nodes = [];
-  const row = (icon, text, href, copyValue) => {
+  const makeContactRow = (icon, label, text, href, copyVal) => {
     const li = document.createElement('li');
-    li.innerHTML = `<span class="ic">${icon}</span>`;
+    li.innerHTML = `<span class="ic">${icon}</span><div class="c-info"><small>${label}</small></div>`;
+    const box = $('.c-info', li);
     const el = document.createElement(href ? 'a' : 'span');
     el.textContent = text;
     if (href) {
@@ -137,18 +224,13 @@
         el.rel = 'noopener noreferrer';
       }
     }
-    li.append(el);
-    if (copyValue && navigator.clipboard) {
+    box.append(el);
+    if (copyVal) {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'copy-btn';
       btn.textContent = 'SALIN';
-      btn.addEventListener('click', () => {
-        navigator.clipboard.writeText(copyValue).then(() => {
-          btn.textContent = 'TERSALIN ✓';
-          setTimeout(() => { btn.textContent = 'SALIN'; }, 1800);
-        }).catch(() => {});
-      });
+      bindCopy(btn, copyVal);
       li.append(btn);
     }
     nodes.push(li);
@@ -156,7 +238,7 @@
 
   const mail = (config.contactEmail || '').trim();
   if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) {
-    row('✉︎', mail, 'mailto:' + mail, mail);
+    makeContactRow('✉︎', 'EMAIL LANGSUNG', mail, 'mailto:' + mail, mail);
     if (cta) {
       cta.href = 'mailto:' + mail + '?subject=' + encodeURIComponent('Diskusi proyek bersama Prabu');
       cta.removeAttribute('target');
@@ -164,106 +246,243 @@
     }
   }
   [
-    ['GitHub', config.githubUrl],
-    ['Instagram', config.instagramUrl],
-    ['LinkedIn', config.linkedinUrl]
-  ].forEach(([l, u]) => {
+    ['GITHUB', config.githubUrl],
+    ['INSTAGRAM', config.instagramUrl],
+    ['LINKEDIN', config.linkedinUrl]
+  ].forEach(([lbl, u]) => {
     const h = u && safeUrl(u);
-    if (h) row('↗', l, h);
+    if (h) makeContactRow('↗', lbl, new URL(h).host + new URL(h).pathname.replace(/\/$/, ''), h);
   });
   if (rows && nodes.length) rows.prepend(...nodes);
 
-  // Grafik & telemetri IoT hidup (Kartu 01)
-  const H = [28, 46, 38, 66, 54, 78, 62, 86, 70, 92, 80, 68, 84];
-  const bars = $('.bars');
-  if (bars) {
-    H.forEach((h) => {
-      const i = document.createElement('i');
-      i.style.height = h + '%';
-      bars.append(i);
+  // 8. Bento 01: Interactive IoT Voltage Simulator
+  const barHeights = [34, 52, 44, 68, 56, 78, 64, 86, 72, 90, 76, 84];
+  const barsWrap = $('#iot-bars');
+  if (barsWrap) {
+    barHeights.forEach((h) => {
+      const b = document.createElement('i');
+      b.style.height = h + '%';
+      barsWrap.append(b);
     });
   }
-  const volt = $('.voltage');
-  const ampEl = $('#iot-amp');
-  const tempEl = $('#iot-temp');
-  if (volt && bars && !reduce) {
-    let v = 12.6;
+
+  const iotModes = {
+    normal: { base: 12.6, amp: '1.4 A', temp: '33 °C', status: '● KONDISI OPTIMAL', cls: 'ok', led: 'green' },
+    load: { base: 11.8, amp: '4.8 A', temp: '39 °C', status: '▲ BEBAN TINGGI · DROP', cls: 'warn', led: 'warn' },
+    charge: { base: 14.2, amp: '2.6 A', temp: '36 °C', status: '⚡ PENGISIAN AKTIF', cls: 'charge', led: 'charge' }
+  };
+  let activeIotMode = 'normal';
+
+  const voltVal = $('#volt-val');
+  const iotAmp = $('#iot-amp');
+  const iotTemp = $('#iot-temp');
+  const iotStatus = $('#iot-status');
+  const iotLed = $('#iot-led');
+  const waveLine = $('#iot-wave-line');
+  const waveFill = $('#iot-wave-fill');
+
+  const applyIotMode = (modeKey) => {
+    const m = iotModes[modeKey];
+    if (!m) return;
+    activeIotMode = modeKey;
+    $$('[data-iot-mode]').forEach((b) => b.classList.toggle('is-active', b.dataset.iotMode === modeKey));
+    if (voltVal) voltVal.textContent = m.base.toFixed(1);
+    if (iotAmp) iotAmp.textContent = m.amp;
+    if (iotTemp) iotTemp.textContent = m.temp;
+    if (iotStatus) {
+      iotStatus.textContent = m.status;
+      iotStatus.className = 'iot-status ' + m.cls;
+    }
+    if (iotLed) iotLed.className = 'led ' + m.led;
+  };
+  $$('[data-iot-mode]').forEach((btn) => btn.addEventListener('click', () => applyIotMode(btn.dataset.iotMode)));
+
+  if (voltVal && !reduce) {
+    let phase = 0;
     setInterval(() => {
       if (document.hidden) return;
-      v = Math.min(12.8, Math.max(12.4, v + (Math.random() - 0.5) * 0.14));
-      volt.firstChild.nodeValue = v.toFixed(1);
-      if (ampEl) ampEl.textContent = (1.2 + (v - 12.4) * 0.9).toFixed(1);
-      if (tempEl) tempEl.textContent = String(Math.round(33 + (v - 12.4) * 5));
-      H.shift();
-      H.push(26 + ((v - 12.4) / 0.4) * 68);
-      [...bars.children].forEach((b, i) => { b.style.height = H[i].toFixed(0) + '%'; });
-    }, 1600);
+      const cfg = iotModes[activeIotMode];
+      const jitter = (Math.random() - 0.5) * 0.16;
+      const v = cfg.base + jitter;
+      voltVal.textContent = v.toFixed(1);
+
+      barHeights.shift();
+      const norm = Math.min(96, Math.max(22, ((v - 11.2) / 3.4) * 78 + 20));
+      barHeights.push(norm);
+      if (barsWrap) {
+        [...barsWrap.children].forEach((b, i) => { b.style.height = barHeights[i].toFixed(0) + '%'; });
+      }
+
+      if (waveLine && waveFill) {
+        phase += 0.9;
+        const y1 = 32 + Math.sin(phase) * 14;
+        const y2 = 32 + Math.cos(phase + 1.2) * 14;
+        const y3 = 32 + Math.sin(phase + 2.4) * 14;
+        const d = `M0,${y1.toFixed(1)} Q65,${y2.toFixed(1)} 130,${y3.toFixed(1)} T260,${y1.toFixed(1)}`;
+        waveLine.setAttribute('d', d);
+        waveFill.setAttribute('d', `${d} L260,64 L0,64 Z`);
+      }
+    }, 1200);
   }
 
-  // Interaksi pemutar musik mini Kairolys (Kartu 02)
-  const kCard = $('.t-light');
-  const kPlayBtn = $('#k-play-btn');
-  const kProgBar = $('#k-prog-bar');
-  const kStatus = $('.k-status');
-  if (kCard && kPlayBtn) {
-    let playing = true;
-    let prog = 42;
-    kPlayBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      playing = !playing;
-      kCard.classList.toggle('is-paused', !playing);
-      kPlayBtn.textContent = playing ? '❚❚' : '▶';
-      if (kStatus) kStatus.textContent = playing ? 'NOW STREAMING' : 'PAUSED';
+  // 9. Bento 02: Interactive KairoLys Music Player
+  const tracks = [
+    { title: '01. Midnight Glass', artist: 'Prabu Sound Lab · Lossless' },
+    { title: '02. Neon Drift', artist: 'KairoLys Original · 320kbps' },
+    { title: '03. Crimson Pulse', artist: 'Dark UI Session · Hi-Res' }
+  ];
+  let trackIdx = 0;
+  let isPlaying = true;
+  let trackProg = 45;
+
+  const kairoSim = $('#kairo-sim');
+  const kTitle = $('#k-track-title');
+  const kArtist = $('#k-track-artist');
+  const kIslandText = $('#k-island-text');
+  const kPlay = $('#k-play');
+  const kSeek = $('#k-seek');
+  const kSeekFill = $('#k-seek-fill');
+
+  const renderTrack = () => {
+    const tr = tracks[trackIdx];
+    if (kTitle) kTitle.textContent = tr.title;
+    if (kArtist) kArtist.textContent = tr.artist;
+    if (kIslandText) kIslandText.textContent = isPlaying ? `PLAYING · ${tr.title.slice(4).toUpperCase()}` : 'DYNAMIC ISLAND · PAUSED';
+  };
+
+  if (kPlay && kairoSim) {
+    kPlay.addEventListener('click', () => {
+      isPlaying = !isPlaying;
+      kairoSim.classList.toggle('is-paused', !isPlaying);
+      kPlay.textContent = isPlaying ? '❚❚' : '▶';
+      renderTrack();
+    });
+    $('#k-prev')?.addEventListener('click', () => {
+      trackIdx = (trackIdx - 1 + tracks.length) % tracks.length;
+      trackProg = 14;
+      if (kSeekFill) kSeekFill.style.width = trackProg + '%';
+      renderTrack();
+    });
+    $('#k-next')?.addEventListener('click', () => {
+      trackIdx = (trackIdx + 1) % tracks.length;
+      trackProg = 14;
+      if (kSeekFill) kSeekFill.style.width = trackProg + '%';
+      renderTrack();
+    });
+    kSeek?.addEventListener('click', (e) => {
+      const r = kSeek.getBoundingClientRect();
+      trackProg = Math.round(((e.clientX - r.left) / r.width) * 100);
+      if (kSeekFill) kSeekFill.style.width = trackProg + '%';
     });
     if (!reduce) {
       setInterval(() => {
-        if (!playing || document.hidden) return;
-        prog = prog >= 96 ? 12 : prog + 2;
-        if (kProgBar) kProgBar.style.width = prog + '%';
+        if (!isPlaying || document.hidden) return;
+        trackProg = trackProg >= 98 ? 8 : trackProg + 2;
+        if (kSeekFill) kSeekFill.style.width = trackProg + '%';
       }, 900);
     }
   }
 
-  // Filter kategori proyek
-  const filterBtns = $$('.f-btn');
-  const projectCards = $$('.proj');
-  const applyFilter = (cat) => {
-    filterBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.filter === cat));
-    projectCards.forEach((card) => {
-      const match = cat === 'all' || card.dataset.cat === cat;
-      card.classList.toggle('is-hidden', !match);
+  // 10. Bento 03: Interactive Roblox Feature Tabs
+  const rbxCaption = $('#rbx-caption');
+  $$('[data-rbx-info]').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      $$('[data-rbx-info]').forEach((t) => t.classList.remove('is-active'));
+      tab.classList.add('is-active');
+      if (rbxCaption) rbxCaption.textContent = tab.dataset.rbxInfo;
     });
-  };
-  filterBtns.forEach((btn) => btn.addEventListener('click', () => applyFilter(btn.dataset.filter)));
+  });
 
-  // Modal detail proyek
+  // 11. Bento Category Filter
+  const filterBtns = $$('.f-btn');
+  const bentoCards = $$('.bento-card');
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.filter;
+      filterBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+      bentoCards.forEach((card) => {
+        const show = cat === 'all' || card.dataset.cat === cat || card.dataset.cat === 'all';
+        card.classList.toggle('is-hidden', !show);
+      });
+    });
+  });
+
+  // 12. Interactive Skill Matrix -> Project Highlight
+  const skillBtns = $$('#skill-chips button');
+  const readout = $('#skill-readout-text');
+  const clearSkills = () => {
+    skillBtns.forEach((b) => b.classList.remove('is-active'));
+    bentoCards.forEach((c) => c.classList.remove('is-highlighted'));
+    if (readout) readout.textContent = 'Klik salah satu chip keahlian di atas untuk melihat implementasinya.';
+  };
+  $('#reset-skill')?.addEventListener('click', clearSkills);
+
+  skillBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const active = btn.classList.contains('is-active');
+      clearSkills();
+      if (active) return;
+      btn.classList.add('is-active');
+      if (readout) readout.textContent = `${btn.dataset.skill} → ${btn.dataset.link}`;
+      const target = btn.dataset.target;
+      if (target && target !== 'all') {
+        bentoCards.forEach((c) => {
+          if (c.dataset.cat === target) c.classList.add('is-highlighted');
+        });
+      }
+    });
+  });
+
+  // 13. Interactive Workflow Steps (Auto-cycle + Click)
+  const stepItems = $$('.step-item');
+  let stepIdx = 0;
+  let stepManual = false;
+  const setStep = (idx) => {
+    stepItems.forEach((el, i) => el.classList.toggle('is-active', i === idx));
+  };
+  stepItems.forEach((el, i) => {
+    el.addEventListener('click', () => {
+      stepManual = true;
+      stepIdx = i;
+      setStep(i);
+    });
+  });
+  if (stepItems.length && !reduce) {
+    setInterval(() => {
+      if (stepManual || document.hidden) return;
+      stepIdx = (stepIdx + 1) % stepItems.length;
+      setStep(stepIdx);
+    }, 2600);
+  }
+
+  // 14. Project Quick-View Modal
   const projectsData = [
     {
       num: '01',
-      cat: 'IOT DASHBOARD · PROYEK KULIAH',
+      cat: 'IOT TELEMETRY · NODEMCU ESP8266',
       title: 'MONITOR TEGANGAN AKI',
-      summary: 'Sistem pemantauan kondisi aki kendaraan berbasis NodeMCU ESP8266 dan sensor pembagi tegangan yang mengirim data secara berkala ke dashboard web.',
+      summary: 'Sistem pemantauan kesehatan aki motor berbasis mikrokontroler ESP8266 dengan pengiriman data real-time ke dashboard web PHP & MySQL.',
       points: [
-        'Pembacaan tegangan real-time dengan indikator status Normal, Drop, dan Overcharge.',
-        'Backend PHP & database MySQL untuk pencatatan riwayat log tegangan.',
-        'Antarmuka ringkas yang mudah dipantau melalui browser desktop maupun ponsel.'
+        'Sensor pembagi tegangan presisi dengan deteksi otomatis status Normal, Drop, dan Charging.',
+        'Pencatatan log histori tegangan ke database MySQL untuk analisis performa aki.',
+        'Dashboard responsif ringan yang dapat dipantau dari browser HP maupun desktop.'
       ],
-      tags: ['NODEMCU ESP8266', 'PHP', 'MYSQL', 'SENSOR TEGANGAN'],
-      actionText: 'DISKUSIKAN PROYEK INI ⟶',
+      tags: ['NODEMCU ESP8266', 'PHP', 'MYSQL', 'IOT DASHBOARD'],
+      actionText: 'DISKUSIKAN PROYEK IOT ⟶',
       actionHref: '#contact',
       external: false
     },
     {
       num: '02',
-      cat: 'APLIKASI MUSIK DESKTOP · DIKEMBANGKAN',
+      cat: 'DESKTOP & MOBILE AUDIO APP',
       title: 'KAIROLYS',
-      summary: 'Aplikasi pemutar dan streaming musik modern dengan fokus pada estetika gelap-minimalis, transisi halus, dan elemen antarmuka Dynamic Island.',
+      summary: 'Aplikasi streaming dan pemutar musik modern berdesain gelap minimalis dengan fokus pada animasi halus dan elemen antarmuka Dynamic Island.',
       points: [
-        'Tampilan pemutar kompak bergaya Dynamic Island dengan indikator status audio.',
-        'Dukungan lirik tersinkronisasi dan navigasi pustaka musik yang cepat.',
-        'Dirancang untuk pengalaman penggunaan lintas platform yang konsisten.'
+        'Komponen Dynamic Island interaktif untuk kontrol pemutaran cepat dan status audio.',
+        'Antarmuka gelap bernuansa glassmorphism dengan dukungan lirik tersinkronisasi.',
+        'Dirancang untuk konsistensi tampilan dan kenyamanan lintas platform.'
       ],
-      tags: ['DESKTOP APP', 'UI/UX ENGINEERING', 'DYNAMIC ISLAND', 'AUDIO'],
+      tags: ['UI / UX ENGINEERING', 'GLASSMORPHISM', 'CROSS-PLATFORM', 'AUDIO'],
       actionText: 'TANYAKAN TENTANG KAIROLYS ⟶',
       actionHref: '#contact',
       external: false
@@ -272,14 +491,14 @@
       num: '03',
       cat: 'GAME PORTAL · REYYYUZORA',
       title: 'ROBLOX GAMES PORTAL',
-      summary: 'Portal web resmi yang merangkum daftar game Roblox buatan sendiri lengkap dengan sistem scripting Luau, peta kustom, dan integrasi komunitas.',
+      summary: 'Portal web resmi untuk memamerkan karya game Roblox buatan sendiri, lengkap dengan sistem scripting Luau, peta kustom, dan integrasi komunitas.',
       points: [
-        'Katalog game interaktif dengan akses langsung menuju halaman Roblox dan komunitas.',
-        'Pengembangan mekanik gameplay, UI panel, dan penyimpanan progres menggunakan Luau.',
-        'Terintegrasi dengan MainYuk sebagai portal permainan ringan berbasis browser.'
+        'Pengembangan mekanik permainan, UI kustom, dan penyimpanan data pemain berbasis Luau.',
+        'Katalog game terkurasi dengan tautan langsung menuju Roblox dan komunitas Discord.',
+        'Terintegrasi dengan MainYuk sebagai portal game browser ringan.'
       ],
-      tags: ['ROBLOX STUDIO', 'LUAU', 'GAME DESIGN', 'WEB PORTAL'],
-      actionText: 'BUKA SITUS ROBLOX ↗',
+      tags: ['ROBLOX STUDIO', 'LUAU', 'GAME DESIGN', 'VERCEL'],
+      actionText: 'BUKA PORTAL ROBLOX ↗',
       actionHref: robloxHref,
       external: true
     }
@@ -287,20 +506,18 @@
 
   const modal = $('#project-modal');
   const openModal = (idx) => {
-    const data = projectsData[idx];
-    if (!modal || !data) return;
-    $('#modal-num').textContent = data.num;
-    $('#modal-cat').textContent = data.cat;
-    $('#modal-title').textContent = data.title;
-    $('#modal-summary').textContent = data.summary;
-    const pts = $('#modal-points');
-    pts.innerHTML = data.points.map((p) => `<li>${p}</li>`).join('');
-    const tgs = $('#modal-tags');
-    tgs.innerHTML = data.tags.map((t) => `<span>${t}</span>`).join('');
+    const d = projectsData[idx];
+    if (!modal || !d) return;
+    $('#modal-num').textContent = d.num;
+    $('#modal-cat').textContent = d.cat;
+    $('#modal-title').textContent = d.title;
+    $('#modal-summary').textContent = d.summary;
+    $('#modal-points').innerHTML = d.points.map((p) => `<li>${p}</li>`).join('');
+    $('#modal-tags').innerHTML = d.tags.map((t) => `<span>${t}</span>`).join('');
     const primary = $('#modal-primary');
-    primary.textContent = data.actionText;
-    primary.href = data.actionHref;
-    if (data.external) {
+    primary.textContent = d.actionText;
+    primary.href = d.actionHref;
+    if (d.external) {
       primary.target = '_blank';
       primary.rel = 'noopener noreferrer';
     } else {
@@ -310,73 +527,25 @@
     if (typeof modal.showModal === 'function') modal.showModal();
   };
 
-  $$('[data-open-modal]').forEach((el) => {
-    const idx = Number(el.dataset.openModal);
-    el.addEventListener('click', () => openModal(idx));
-    el.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openModal(idx);
-      }
-    });
+  $$('[data-open-modal]').forEach((btn) => {
+    btn.addEventListener('click', () => openModal(Number(btn.dataset.openModal)));
   });
 
   if (modal) {
     $('#modal-close')?.addEventListener('click', () => modal.close());
     $('#modal-cancel')?.addEventListener('click', () => modal.close());
     $('#modal-primary')?.addEventListener('click', () => {
-      if (!modal.querySelector('#modal-primary').target) modal.close();
+      if (!$('#modal-primary').target) modal.close();
     });
     modal.addEventListener('click', (e) => {
-      const rect = modal.getBoundingClientRect();
-      const inside = e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom;
-      if (!inside) modal.close();
+      const r = modal.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) {
+        modal.close();
+      }
     });
   }
 
-  // Interaksi chip keahlian -> keterkaitan proyek
-  const skillBtns = $$('#skill-chips button');
-  const skillReadoutText = $('#skill-readout-text');
-  skillBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const already = btn.classList.contains('is-active');
-      skillBtns.forEach((b) => b.classList.remove('is-active'));
-      projectCards.forEach((c) => c.classList.remove('is-highlighted'));
-
-      if (already) {
-        if (skillReadoutText) skillReadoutText.textContent = 'Pilih keahlian untuk melihat penerapannya di proyek.';
-        return;
-      }
-
-      btn.classList.add('is-active');
-      const target = btn.dataset.target;
-      if (skillReadoutText) {
-        skillReadoutText.textContent = `${btn.dataset.skill}: ${btn.dataset.link}.`;
-      }
-      if (target && target !== 'all') {
-        projectCards.forEach((c) => {
-          if (c.dataset.cat === target) c.classList.add('is-highlighted');
-        });
-      }
-    });
-  });
-
-  // Muncul halus saat scroll
-  if ('IntersectionObserver' in window && !reduce) {
-    const targets = $$('.proj, .col, .contact > *');
-    targets.forEach((t) => t.classList.add('will-reveal'));
-    const io = new IntersectionObserver((es, o) => {
-      es.forEach((e) => {
-        if (e.isIntersecting) {
-          e.target.classList.add('is-visible');
-          o.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    targets.forEach((t) => io.observe(t));
-  }
-
-  // Animasi huruf nama Hero
+  // 15. Kinetic Typography, Counter & 3D Card Tilt + Magnetic Buttons
   if (heroName && !reduce) {
     const t = heroName.textContent.trim();
     heroName.setAttribute('aria-label', t);
@@ -391,21 +560,19 @@
     });
   }
 
-  // Hitung naik angka statistik
-  $$('.stats b').forEach((b) => {
-    const end = parseInt(b.textContent, 10);
+  $$('[data-count]').forEach((el) => {
+    const end = parseInt(el.dataset.count, 10);
     if (reduce || !end) return;
-    const t0 = performance.now() + 650;
-    b.textContent = '00';
+    const t0 = performance.now() + 500;
+    el.textContent = '00';
     const step = (t) => {
-      const p = Math.min(1, Math.max(0, (t - t0) / 1200));
-      b.textContent = String(Math.round(end * (1 - Math.pow(1 - p, 3)))).padStart(2, '0');
+      const p = Math.min(1, Math.max(0, (t - t0) / 1100));
+      el.textContent = String(Math.round(end * (1 - Math.pow(1 - p, 3)))).padStart(2, '0');
       if (p < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
   });
 
-  // Parallax Hero & 3D Tilt interaktif pada kartu proyek, quote, dan laptop
   const hero = $('.hero');
   if (hero && !reduce) {
     let ticking = false;
@@ -432,19 +599,15 @@
   }
 
   if (fine && !reduce) {
-    projectCards.forEach((card) => {
-      const thumb = $('.thumb', card);
+    $$('.tilt-card').forEach((card) => {
       card.addEventListener('pointermove', (e) => {
         const r = card.getBoundingClientRect();
         const nx = (e.clientX - r.left) / r.width - 0.5;
         const ny = (e.clientY - r.top) / r.height - 0.5;
-        card.style.setProperty('--rx', (-ny * 6).toFixed(2) + 'deg');
-        card.style.setProperty('--ry', (nx * 7).toFixed(2) + 'deg');
-        if (thumb) {
-          const tr = thumb.getBoundingClientRect();
-          thumb.style.setProperty('--mx', (e.clientX - tr.left) + 'px');
-          thumb.style.setProperty('--my', (e.clientY - tr.top) + 'px');
-        }
+        card.style.setProperty('--rx', (-ny * 4.5).toFixed(2) + 'deg');
+        card.style.setProperty('--ry', (nx * 5.5).toFixed(2) + 'deg');
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
       });
       card.addEventListener('pointerleave', () => {
         card.style.setProperty('--rx', '0deg');
@@ -452,14 +615,24 @@
       });
     });
 
-    const quoteCard = $('#quote-card');
-    if (quoteCard) {
-      quoteCard.addEventListener('pointermove', (e) => {
-        const r = quoteCard.getBoundingClientRect();
-        quoteCard.style.setProperty('--qx', (e.clientX - r.left) + 'px');
-        quoteCard.style.setProperty('--qy', (e.clientY - r.top) + 'px');
+    $$('.magnetic').forEach((el) => {
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        const dx = (e.clientX - (r.left + r.width / 2)) * 0.22;
+        const dy = (e.clientY - (r.top + r.height / 2)) * 0.22;
+        el.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
       });
-    }
+      el.addEventListener('pointerleave', () => {
+        el.style.transform = '';
+      });
+    });
+
+    const quoteCard = $('#quote-card');
+    quoteCard?.addEventListener('pointermove', (e) => {
+      const r = quoteCard.getBoundingClientRect();
+      quoteCard.style.setProperty('--qx', (e.clientX - r.left) + 'px');
+      quoteCard.style.setProperty('--qy', (e.clientY - r.top) + 'px');
+    });
 
     const laptopStage = $('#laptop-stage');
     const laptopScreen = $('#laptop-screen');
@@ -468,17 +641,17 @@
         const r = laptopStage.getBoundingClientRect();
         const nx = (e.clientX - r.left) / r.width - 0.5;
         const ny = (e.clientY - r.top) / r.height - 0.5;
-        laptopScreen.style.setProperty('--lry', (-14 + nx * 16).toFixed(2) + 'deg');
+        laptopScreen.style.setProperty('--lry', (-13 + nx * 16).toFixed(2) + 'deg');
         laptopScreen.style.setProperty('--lrx', (3 - ny * 12).toFixed(2) + 'deg');
       });
       laptopStage.addEventListener('pointerleave', () => {
-        laptopScreen.style.setProperty('--lry', '-14deg');
+        laptopScreen.style.setProperty('--lry', '-13deg');
         laptopScreen.style.setProperty('--lrx', '3deg');
       });
     }
   }
 
-  // Garis judul & animasi bertahap alur kerja
+  // 16. Scroll Reveal Observers
   if ('IntersectionObserver' in window) {
     const heads = new IntersectionObserver((es, o) => {
       es.forEach((e) => {
@@ -487,24 +660,21 @@
           o.unobserve(e.target);
         }
       });
-    }, { threshold: 0.45 });
+    }, { threshold: 0.35 });
     $$('.sec-head').forEach((h) => heads.observe(h));
 
     if (!reduce) {
-      const steps = $$('.steps li');
-      const so = new IntersectionObserver((es, o) => {
+      const targets = $$('.bento-card, .panel-card, .contact-bento');
+      targets.forEach((t) => t.classList.add('will-reveal'));
+      const io = new IntersectionObserver((es, o) => {
         es.forEach((e) => {
           if (e.isIntersecting) {
             e.target.classList.add('is-visible');
             o.unobserve(e.target);
           }
         });
-      }, { threshold: 0.2 });
-      steps.forEach((s, i) => {
-        s.classList.add('will-reveal');
-        s.style.setProperty('--d', i * 0.1 + 's');
-        so.observe(s);
-      });
+      }, { threshold: 0.1 });
+      targets.forEach((t) => io.observe(t));
     }
   }
 })();
