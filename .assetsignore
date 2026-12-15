@@ -1,0 +1,6 @@
+# Do not publish project-management files as public static assets.
+README.md
+publish-to-github.ps1
+wrangler.jsonc
+.assetsignore
+.git/
