@@ -1,77 +1,94 @@
-# Prabu — Digital Portfolio v2.0
+# Prabu — Personal Portfolio
 
-Portofolio personal statis untuk Prabu. Dibangun dengan HTML, CSS, dan JavaScript murni. Tidak memerlukan framework atau proses build.
+Website portofolio statis untuk Prabu. Dibangun menggunakan HTML, CSS, dan JavaScript murni; tidak memerlukan Node.js, framework, database, atau proses build.
 
-## Pembaruan v2.0
+## Isi website
 
-- Visual dark premium dengan aksen gold, blue, dan cyan.
-- Hero baru dengan kartu monogram interaktif.
-- Navigasi sticky dengan indikator section aktif dan menu mobile.
-- Scroll progress, reveal-on-scroll, pointer tilt, dan hover micro-interactions.
-- Filter proyek interaktif: Semua, IoT, Aplikasi, Game, Eksperimen.
-- Empat kartu proyek dengan visual CSS/SVG buatan sendiri.
-- Layout responsif untuk desktop, tablet, dan ponsel.
-- Dukungan `prefers-reduced-motion`, skip navigation, dan focus-visible.
-- Data kontak dan sosial diatur melalui `site-config.js`.
+- Hero dan navigasi responsif
+- Tentang, bidang keahlian, dan proyek pilihan
+- Kartu visual proyek yang dibuat dengan CSS
+- Menu mobile dan animasi reveal yang tetap memiliki fallback tanpa JavaScript
+- Pengaturan email dan tautan sosial di `site-config.js`
 
-## Personalisasi
+## 1. Personalisasi sebelum publikasi
 
-Buka `site-config.js` dan isi hanya tautan publik yang memang ingin ditampilkan. Email boleh dikosongkan. Jangan masukkan password, token, API key, atau data sensitif.
+Buka `site-config.js`, lalu isi kanal kontak yang benar-benar kamu gunakan:
 
 ```js
 window.SITE_CONFIG = {
   name: "Prabu",
-  contactEmail: "",
-  githubUrl: "https://github.com/prabbbz",
-  instagramUrl: "",
-  linkedinUrl: "",
-  robloxProfileUrl: "",
+  contactEmail: "email-kamu@contoh.com",
+  githubUrl: "https://github.com/username",
+  instagramUrl: "https://instagram.com/username",
+  linkedinUrl: "https://www.linkedin.com/in/username",
   robloxUrl: "https://www.roblox.com/id/games/117924442282551/Steal-An-Eggs"
 };
 ```
 
-## Menjalankan secara lokal
+Kosongkan nilai yang belum ingin ditampilkan. Jangan memasukkan token, password, API key, atau data sensitif ke dalam website karena seluruh file situs bersifat publik.
 
-Klik dua kali `index.html` atau gunakan Live Server di VS Code. Tidak ada langkah build.
+## 2. Cek website di komputer
 
-## Deploy ke Cloudflare Workers (konfigurasi proyek ini)
+Ekstrak ZIP, lalu klik dua kali `index.html` untuk membukanya di browser.
 
-Proyek ini disiapkan untuk Worker bernama `prabu`, menggunakan static assets. `wrangler.jsonc` mengarahkan Worker ke folder situs saat ini; `.assetsignore` mencegah file README, script publikasi, dan konfigurasi Wrangler ikut disajikan ke pengunjung.
+## 3. Push ke GitHub dengan satu skrip (Windows)
 
-### Pilihan A — Git deployment otomatis (disarankan)
+Skrip `publish-to-github.ps1` akan:
 
-1. Pastikan repository GitHub `prabbbz/prabu-portfolio` berisi seluruh file proyek ini di root repository.
-2. Di Cloudflare, buka **Workers & Pages → prabu → Settings → Builds**.
-3. Jika belum terhubung, pilih **Connect** pada bagian Git Repository dan hubungkan repository `prabbbz/prabu-portfolio`.
-4. Gunakan branch `main`.
-5. Build command boleh dikosongkan karena situs ini tidak membutuhkan proses build.
-6. Deploy command: `npx wrangler deploy`.
-7. Simpan konfigurasi. Cloudflare akan membangun dan deploy saat ada commit baru.
+1. Memeriksa Git, GitHub CLI, dan status login.
+2. Menyiapkan branch `main` dan membuat commit.
+3. Membuat repository publik bernama `prabu-portfolio` jika belum ada.
+4. Mengatur remote dan melakukan `git push`.
 
-Penting: nama Worker pada dashboard harus sama dengan nilai `name` di `wrangler.jsonc`, yaitu `prabu`.
+Persiapan:
 
-### Push pembaruan dari Windows
-
-Salin/ganti semua file proyek ini ke folder lokal yang terhubung dengan repository. Pastikan file tersembunyi `.assetsignore` dan `wrangler.jsonc` ikut tersalin. Buka PowerShell dari folder repository dan jalankan:
+- Pasang Git for Windows: https://git-scm.com/download/win
+- Pasang GitHub CLI: https://cli.github.com/
+- Login GitHub CLI satu kali melalui PowerShell:
 
 ```powershell
-git add -A
-git commit -m "Upgrade Prabu portfolio UI"
-git push origin main
+gh auth login -h github.com -p https -w
 ```
 
-Jika Cloudflare Git Builds sudah terhubung, push ke `main` akan memicu deployment otomatis. Periksa status build di dashboard sebelum menganggap perubahan sudah live.
-
-### Pilihan B — Deploy manual dengan Wrangler
-
-Jika Git Builds belum diaktifkan, install Node.js LTS, buka PowerShell di folder proyek, lalu jalankan:
+Setelah login, ekstrak ZIP. Buka PowerShell di folder `prabu-portfolio` (folder yang berisi `index.html` dan `publish-to-github.ps1`), lalu jalankan:
 
 ```powershell
-npx wrangler login
-npx wrangler deploy
+powershell -NoProfile -ExecutionPolicy Bypass -File .\publish-to-github.ps1
 ```
 
-Tinjau nama Worker yang ditampilkan sebelum menyetujui deployment. Konfigurasi ini menargetkan Worker `prabu`.
+Skrip hanya memakai sesi login GitHub CLI yang sudah ada; jangan menaruh password atau token di dalam file. Jika repository `prabu-portfolio` sudah ada, skrip akan menggunakannya kembali.
+
+## 4. Deploy gratis dengan Cloudflare Pages
+
+Setelah push GitHub berhasil:
+
+1. Buka https://dash.cloudflare.com/ dan login atau buat akun gratis.
+2. Masuk ke **Workers & Pages**.
+3. Pilih **Create application → Pages → Import an existing Git repository**.
+4. Hubungkan GitHub dan beri Cloudflare akses ke repository `prabu-portfolio`.
+5. Pilih repository tersebut, lalu **Begin setup**.
+6. Isi pengaturan deployment:
+   - Production branch: `main`
+   - Framework preset: `None` / `None (Static HTML)` jika ditampilkan
+   - Build command: `exit 0`
+   - Build output directory: `.`
+7. Pilih **Save and Deploy**.
+
+Setelah deployment sukses, Cloudflare akan memberi alamat gratis dengan pola `https://nama-proyek.pages.dev`. Pastikan nama proyek belum dipakai akun lain. Karena terhubung melalui Git, push berikutnya ke branch `main` akan memicu deployment otomatis.
+
+**Penting:** pilih integrasi Git sejak awal. Dokumentasi Cloudflare menyatakan proyek yang dibuat dengan Direct Upload tidak bisa dikonversi kemudian menjadi Git-integrated project.
+
+Dokumentasi resmi: https://developers.cloudflare.com/pages/framework-guides/deploy-anything/
+
+## 5. Alternatif: GitHub Pages
+
+Jika ingin memakai hosting GitHub saja:
+
+1. Buka repository `prabu-portfolio` di GitHub.
+2. Masuk ke **Settings → Pages**.
+3. Pada **Build and deployment**, pilih **Deploy from a branch**.
+4. Pilih branch `main`, folder `/ (root)`, lalu simpan.
+5. Alamat situs biasanya berbentuk `https://USERNAME_GITHUB.github.io/prabu-portfolio/`.
 
 ## Struktur folder
 
@@ -81,14 +98,12 @@ prabu-portfolio/
 ├── styles.css
 ├── script.js
 ├── site-config.js
-├── wrangler.jsonc
-├── .assetsignore
-├── README.md
 ├── publish-to-github.ps1
+├── README.md
 └── assets/
     └── favicon.svg
 ```
 
-## Catatan akurasi konten
+## Catatan konten
 
-Deskripsi proyek ditulis sebagai eksplorasi, proyek akademik, atau pengembangan yang sedang berjalan sesuai konteks yang tersedia. Tidak ada klaim pengalaman kerja profesional, sertifikasi, jumlah pengguna, atau status rilis yang ditambahkan.
+Deskripsi proyek menggambarkan area kerja yang pernah diceritakan dan tidak dimaksudkan sebagai klaim pengalaman kerja profesional atau sertifikasi. Perbarui status, tautan demo, tangkapan layar, dan kontak sesuai kondisi proyek sebenarnya sebelum membagikan portofolio secara luas.
