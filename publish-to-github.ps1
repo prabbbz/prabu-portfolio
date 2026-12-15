@@ -55,9 +55,23 @@ if ($diffExit -eq 1) {
 }
 
 Write-Host '[3/5] Memastikan repository GitHub tersedia...' -ForegroundColor Yellow
-gh repo view $repoFullName *> $null
-$repoCheck = $LASTEXITCODE
-if ($repoCheck -ne 0) {
+# Hindari `gh repo view` untuk mendeteksi repository yang belum ada:
+# pada PowerShell tertentu, pesan stderr dari gh dapat menghentikan skrip
+# sebelum `$LASTEXITCODE` sempat diperiksa.
+$repoNames = @(gh repo list $username --limit 100 --json name --jq '.[].name' 2>$null)
+$repoListExit = $LASTEXITCODE
+if ($repoListExit -ne 0) {
+    throw 'Gagal membaca daftar repository GitHub. Jalankan `gh auth status` dan pastikan akun memiliki akses ke GitHub.'
+}
+$repoExists = $false
+foreach ($name in $repoNames) {
+    if ($name.Trim() -ieq 'prabu-portfolio') {
+        $repoExists = $true
+        break
+    }
+}
+
+if (-not $repoExists) {
     Write-Host 'Repository belum ditemukan. Membuat repository publik baru...' -ForegroundColor Gray
     gh repo create $repoFullName --public --description 'Personal portfolio website for Prabu'
     if ($LASTEXITCODE -ne 0) { throw 'Pembuatan repository gagal. Periksa akses akun GitHub dan nama repository.' }
