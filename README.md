@@ -4,7 +4,7 @@ Website portofolio statis untuk Prabu. Dibangun menggunakan HTML, CSS, dan JavaS
 
 ## Fitur Tampilan
 
-- **Dynamic Glassmorphism** di seluruh grid proyek, kartu statistik, panel keahlian, alur kerja, kontak, dan navigasi atas dengan kilau tepi responsif terhadap kursor
+- **Dynamic Glassmorphism** di seluruh kartu grid proyek, statistik, panel keahlian, alur kerja, kutipan, kontak, dan navigasi atas dengan pantulan cahaya yang bergerak mengikuti kursor dan posisi scroll
 - **Animasi Scroll Bertahap (Scroll Reveal)** pada setiap baris grid, garis pemisah judul, dan langkah alur kerja
 - **Pratinjau Proyek Interaktif:** simulasi mode tegangan aki (`PRABU.IOT`), pemutar mini `KairoLys` bergaya Dynamic Island, dan kartu portal game `Roblox`
 - **Konfigurasi Terpusat** di `site-config.js`

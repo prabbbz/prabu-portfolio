@@ -38,9 +38,12 @@
   // 2. Teks PORTFOLIO selalu pas selebar halaman
   const giant = $('#giant');
   const fit = () => {
-    if (!giant) return;
+    if (!giant || !giant.parentElement) return;
     giant.style.fontSize = '100px';
-    giant.style.fontSize = (100 * giant.parentElement.clientWidth / giant.getBoundingClientRect().width) + 'px';
+    const w = giant.getBoundingClientRect().width;
+    if (w > 0) {
+      giant.style.fontSize = (100 * giant.parentElement.clientWidth / w) + 'px';
+    }
   };
   fit();
   addEventListener('resize', fit);
@@ -92,42 +95,30 @@
     setInterval(updateClock, 1000);
   }
 
-  // 5. Scroll progress, sticky topbar & dynamic glass scroll refraction
+  // 5. Scroll progress, sticky topbar & dynamic glass scroll shimmer
   const progress = $('#scroll-progress');
   const topbar = $('#topbar');
-  const glassItems = $$('.glass-card, .glass-surface');
+  const glassBoxes = $$('.glass-box');
 
   const onScroll = () => {
     const maxScroll = document.documentElement.scrollHeight - innerHeight;
-    if (progress && maxScroll > 0) {
-      progress.style.transform = `scaleX(${Math.min(1, Math.max(0, scrollY / maxScroll))})`;
+    const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0;
+    if (progress) {
+      progress.style.transform = `scaleX(${ratio})`;
     }
     if (topbar) topbar.classList.toggle('is-scrolled', scrollY > 24);
+    root.style.setProperty('--scroll-gy', (15 + ratio * 70).toFixed(1) + '%');
   };
   onScroll();
   addEventListener('scroll', onScroll, { passive: true });
 
-  // Dynamic Glass Mouse Tracking across all grid cards & surfaces
+  // Dynamic Glass Mouse Tracking across all grid boxes
   if (fine && !reduce) {
-    glassItems.forEach((el) => {
+    glassBoxes.forEach((el) => {
       el.addEventListener('pointermove', (e) => {
         const r = el.getBoundingClientRect();
         el.style.setProperty('--gx', (e.clientX - r.left) + 'px');
         el.style.setProperty('--gy', (e.clientY - r.top) + 'px');
-      });
-    });
-
-    $$('.proj').forEach((card) => {
-      card.addEventListener('pointermove', (e) => {
-        const r = card.getBoundingClientRect();
-        const nx = (e.clientX - r.left) / r.width - 0.5;
-        const ny = (e.clientY - r.top) / r.height - 0.5;
-        card.style.setProperty('--rx', (-ny * 4.5).toFixed(2) + 'deg');
-        card.style.setProperty('--ry', (nx * 5.5).toFixed(2) + 'deg');
-      });
-      card.addEventListener('pointerleave', () => {
-        card.style.setProperty('--rx', '0deg');
-        card.style.setProperty('--ry', '0deg');
       });
     });
   }
@@ -165,7 +156,7 @@
   const nodes = [];
   const row = (icon, text, href, copyVal) => {
     const li = document.createElement('li');
-    li.className = 'glass-surface';
+    li.className = 'glass-box';
     li.innerHTML = `<span class="ic">${icon}</span>`;
     const el = document.createElement(href ? 'a' : 'span');
     el.textContent = text;
@@ -457,10 +448,10 @@
   $$('.stats b').forEach((b) => {
     const end = parseInt(b.textContent, 10);
     if (reduce || !end) return;
-    const t0 = performance.now() + 700;
+    const t0 = performance.now() + 500;
     b.textContent = '00';
     const step = (t) => {
-      const p = Math.min(1, Math.max(0, (t - t0) / 1200));
+      const p = Math.min(1, Math.max(0, (t - t0) / 1100));
       b.textContent = String(Math.round(end * (1 - Math.pow(1 - p, 3)))).padStart(2, '0');
       if (p < 1) requestAnimationFrame(step);
     };
@@ -510,12 +501,17 @@
     }
   }
 
-  // 14. Scroll Reveal Observer (Semua Grid, Kartu, Judul, & Langkah Alur Kerja)
+  // 14. Scroll Reveal Observer + Guaranteed Visibility Fallback
   $$('.step-row').forEach((step, idx) => {
-    step.style.setProperty('--step-d', (idx * 0.11 + 0.15) + 's');
+    step.style.setProperty('--step-d', (idx * 0.1 + 0.1) + 's');
   });
 
-  if ('IntersectionObserver' in window) {
+  const revealAll = () => {
+    $$('.reveal-head').forEach((h) => h.classList.add('in'));
+    $$('.reveal-up').forEach((el) => el.classList.add('is-visible'));
+  };
+
+  if ('IntersectionObserver' in window && !reduce) {
     const headIO = new IntersectionObserver((entries, obs) => {
       entries.forEach((e) => {
         if (e.isIntersecting) {
@@ -523,19 +519,22 @@
           obs.unobserve(e.target);
         }
       });
-    }, { threshold: 0.4 });
+    }, { threshold: 0.15 });
     $$('.reveal-head').forEach((h) => headIO.observe(h));
 
-    if (!reduce) {
-      const revealIO = new IntersectionObserver((entries, obs) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add('is-visible');
-            obs.unobserve(e.target);
-          }
-        });
-      }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
-      $$('.reveal-up').forEach((el) => revealIO.observe(el));
-    }
+    const revealIO = new IntersectionObserver((entries, obs) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-visible');
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -20px 0px' });
+    $$('.reveal-up').forEach((el) => revealIO.observe(el));
+
+    // Safety fallback so nothing can ever remain hidden
+    setTimeout(revealAll, 2400);
+  } else {
+    revealAll();
   }
 })();
