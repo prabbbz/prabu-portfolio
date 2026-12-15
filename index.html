@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#050507">
 <meta name="description" content="Portofolio Prabu: Web Developer, IoT Engineer, dan Roblox Game Creator.">
-<meta property="og:title" content="Prabu — Creative Developer &amp; IoT / Game Creator">
-<meta property="og:description" content="Mengubah ide menjadi pengalaman digital yang interaktif, presisi, dan berguna.">
+<meta property="og:title" content="Prabu — Portofolio">
+<meta property="og:description" content="Mengubah ide menjadi pengalaman digital yang berguna.">
 <title>Prabu — Portofolio</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Mrs+Saint+Delafield&family=Oswald:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Mrs+Saint+Delafield&family=Oswald:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <script src="site-config.js" defer></script>
 <script src="script.js" defer></script>
@@ -19,34 +19,32 @@
 <body>
 <a class="skip-link" href="#main">Lewati ke konten</a>
 <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-<canvas id="bg-canvas" aria-hidden="true"></canvas>
-<div class="cursor-aura" id="cursor-aura" aria-hidden="true"></div>
+<div class="ambient-orbs" aria-hidden="true">
+  <span class="orb orb-1"></span>
+  <span class="orb orb-2"></span>
+</div>
 <div class="grain" aria-hidden="true"></div>
 
-<!-- Floating Glass Navbar -->
+<!-- Top Navigation (Dynamic Glass) -->
 <header class="topbar-shell" id="topbar">
-  <div class="topbar wrap">
-    <a class="brand" href="#home" aria-label="Beranda Prabu">
-      <span class="brand-mark">P</span>
-      <span class="brand-text">
-        <b>PRABU<span class="dot">.</span>DEV</b>
-        <small>WEB · IOT · GAME CREATOR</small>
-      </span>
+  <div class="topbar wrap glass-surface">
+    <a class="tb-left" href="#home" aria-label="Beranda Prabu">
+      <b>PRABU<span class="dot">.</span>DEV</b>
+      <span>WEB DEVELOPER · IOT &amp; GAME CREATOR</span>
     </a>
 
     <nav class="tb-nav" aria-label="Navigasi utama">
-      <a href="#home" data-nav="home" class="is-active">BERANDA</a>
-      <a href="#projects" data-nav="projects">KARYA BENTO</a>
+      <a href="#projects" data-nav="projects">PROYEK</a>
       <a href="#about" data-nav="about">KEAHLIAN</a>
       <a href="#workflow" data-nav="workflow">ALUR KERJA</a>
       <a href="#contact" data-nav="contact">KONTAK</a>
     </nav>
 
-    <div class="tb-actions">
-      <span class="live-clock" id="live-clock" aria-label="Waktu lokal WIB">--:-- WIB</span>
-      <a class="tb-pill magnetic" href="#contact">
-        <span class="pulse-dot" aria-hidden="true"></span>
-        <span>KOLABORASI</span>
+    <div class="tb-right-group">
+      <span class="live-clock" id="live-clock" aria-label="Waktu lokal Indonesia">--:-- WIB</span>
+      <a class="tb-right" href="#contact">
+        <span class="status-pulse" aria-hidden="true"></span>
+        <span>TERSEDIA UNTUK KOLABORASI</span>
         <i>✦</i>
       </a>
     </div>
@@ -56,13 +54,6 @@
 <main id="main">
   <!-- HERO SECTION -->
   <section class="hero wrap" id="home">
-    <div class="hero-grid-lines" aria-hidden="true">
-      <span class="cross tl">+</span>
-      <span class="cross tr">+</span>
-      <span class="cross bl">+</span>
-      <span class="cross br">+</span>
-    </div>
-
     <p class="giant" aria-hidden="true"><span id="giant">PORTFOLIO</span></p>
     <div class="glow" aria-hidden="true"></div>
     <div class="vwrap" aria-hidden="true">
@@ -72,475 +63,338 @@
     </div>
     <div class="hero-shade" aria-hidden="true"></div>
 
-    <div class="hero-stage">
-      <div class="hero-left">
-        <div class="hero-eyebrow">
-          <span class="eyebrow-tag">INDONESIA · CREATIVE TECHNOLOGIST</span>
-        </div>
-        <p class="script">Halo, saya</p>
-        <h1 id="hero-name">PRABU</h1>
-        <p class="role">WEB DEVELOPER &amp; IOT / GAME CREATOR</p>
-        <p class="intro">Merancang aplikasi web modern, telemetri IoT presisi, dan dunia game Roblox yang interaktif. Mengubah konsep kompleks menjadi pengalaman digital yang hidup.</p>
-
-        <div class="hero-cta-group">
-          <a class="btn-primary magnetic" href="#projects">
-            <span>JELAJAHI BENTO KARYA</span>
-            <i>↓</i>
-          </a>
-          <a class="btn-ghost magnetic" id="hero-roblox-btn" href="https://roblox-prabbbz.vercel.app/" target="_blank" rel="noopener noreferrer">
-            <span>PORTAL ROBLOX</span>
-            <i>↗</i>
-          </a>
-        </div>
+    <div class="hero-left">
+      <p class="script">Halo, saya</p>
+      <h1 id="hero-name">PRABU</h1>
+      <p class="role">WEB DEVELOPER &amp; IOT / GAME CREATOR</p>
+      <p class="intro">Saya membangun web, aplikasi, sistem IoT, dan game yang rapi, berguna, dan menyenangkan dipakai. Selalu belajar teknologi baru lalu menerapkannya ke proyek nyata.</p>
+      <div class="hero-actions">
+        <a class="hero-btn primary" href="#projects">LIHAT PROYEK <i>↓</i></a>
+        <p class="avail"><i></i> BERBASIS DI INDONESIA</p>
       </div>
-
-      <!-- Floating Interactive Bento HUD on Hero Right -->
-      <aside class="hero-hud" aria-label="Ringkasan aktivitas">
-        <div class="hud-card hud-mission">
-          <div class="hud-head">
-            <span class="star-circle">✦</span>
-            <span class="hud-label">FOKUS UTAMA</span>
-          </div>
-          <p>Membangun sistem yang rapi di balik layar dan memukau di permukaan.</p>
-        </div>
-
-        <div class="hud-stats-grid">
-          <div class="stat-tile">
-            <b data-count="03">03</b>
-            <span>PROYEK<br>UNGGULAN</span>
-          </div>
-          <div class="stat-tile">
-            <b data-count="04">04</b>
-            <span>DOMAIN<br>TEKNOLOGI</span>
-          </div>
-          <div class="stat-tile accent">
-            <b data-count="01">01</b>
-            <span>GAME PORTAL<br>AKTIF</span>
-          </div>
-        </div>
-      </aside>
     </div>
+
+    <div class="badge glass-surface">
+      <span class="star-circle">✦</span>
+      <p>Mengubah ide menjadi<br>pengalaman digital<br>yang berguna.</p>
+    </div>
+
+    <ul class="stats">
+      <li class="glass-surface"><b>03</b><span>PROYEK<br>PILIHAN</span></li>
+      <li class="glass-surface"><b>04</b><span>BIDANG<br>DIJELAJAHI</span></li>
+      <li class="glass-surface"><b>01</b><span>SITUS GAME<br>ROBLOX</span></li>
+    </ul>
   </section>
 
   <!-- KINETIC MARQUEE -->
   <div class="ticker" aria-hidden="true">
     <div class="track">
-      <span>WEB ARCHITECTURE</span><span class="st">✦</span>
-      <span>IOT TELEMETRY</span><span class="st">✦</span>
-      <span>ROBLOX LUAU</span><span class="st">✦</span>
-      <span>UI / UX ENGINEERING</span><span class="st">✦</span>
-      <span>DESKTOP &amp; ANDROID APPS</span><span class="st">✦</span>
-      <span>WEB ARCHITECTURE</span><span class="st">✦</span>
-      <span>IOT TELEMETRY</span><span class="st">✦</span>
-      <span>ROBLOX LUAU</span><span class="st">✦</span>
-      <span>UI / UX ENGINEERING</span><span class="st">✦</span>
-      <span>DESKTOP &amp; ANDROID APPS</span><span class="st">✦</span>
+      <span>WEB DEVELOPMENT</span><span class="st">✦</span>
+      <span>IOT SYSTEM</span><span class="st">✦</span>
+      <span>GAME DESIGN</span><span class="st">✦</span>
+      <span>APPLICATIONS</span><span class="st">✦</span>
+      <span>UI ENGINEERING</span><span class="st">✦</span>
+      <span>WEB DEVELOPMENT</span><span class="st">✦</span>
+      <span>IOT SYSTEM</span><span class="st">✦</span>
+      <span>GAME DESIGN</span><span class="st">✦</span>
+      <span>APPLICATIONS</span><span class="st">✦</span>
+      <span>UI ENGINEERING</span><span class="st">✦</span>
     </div>
   </div>
 
-  <!-- INTERACTIVE BENTO PROJECTS GRID -->
+  <!-- PROJECTS GRID (3-Column Dynamic Glass Showcase) -->
   <section class="projects wrap" id="projects">
-    <div class="sec-head">
+    <div class="sec-head reveal-head">
       <div>
-        <span class="kicker">01 / SHOWCASE INTERAKTIF</span>
-        <h2>BENTO PROYEK PILIHAN</h2>
+        <span class="sec-kicker">01 / KARYA TERPILIH</span>
+        <h2>PROYEK PILIHAN</h2>
       </div>
       <span class="line"></span>
-      <div class="filter-bar" role="tablist" aria-label="Filter proyek">
-        <button class="f-btn is-active" type="button" data-filter="all">SEMUA (03)</button>
-        <button class="f-btn" type="button" data-filter="iot">IOT SYSTEM</button>
-        <button class="f-btn" type="button" data-filter="app">APLIKASI</button>
-        <button class="f-btn" type="button" data-filter="game">GAME DEV</button>
+      <div class="filter-tabs" role="tablist" aria-label="Filter kategori proyek">
+        <button type="button" class="f-tab is-active" data-filter="all">SEMUA</button>
+        <button type="button" class="f-tab" data-filter="iot">IOT</button>
+        <button type="button" class="f-tab" data-filter="app">APLIKASI</button>
+        <button type="button" class="f-tab" data-filter="game">GAME</button>
       </div>
+      <a class="sec-link" href="#contact">HUBUNGI SAYA <i>⟶</i></a>
     </div>
 
-    <div class="bento-grid" id="proj-grid">
-      <!-- BENTO 01: IOT TELEMETRY (Span 7) -->
-      <article class="bento-card span-7 tilt-card" data-cat="iot" data-proj="0">
-        <div class="card-glow" aria-hidden="true"></div>
-        <div class="bento-top">
-          <span class="b-num">01</span>
-          <div class="b-title">
-            <h3>MONITOR TEGANGAN AKI</h3>
-            <small>IOT TELEMETRY DASHBOARD · NODEMCU ESP8266</small>
-          </div>
-          <button class="b-expand" type="button" data-open-modal="0" aria-label="Buka detail Monitor Tegangan Aki">DETAIL ↗</button>
-        </div>
-
-        <!-- Interactive Live Telemetry Simulator Screen -->
-        <div class="sim-screen iot-sim" id="iot-sim">
-          <div class="sim-bar">
-            <span class="sim-brand"><i class="led green" id="iot-led"></i> PRABU.IOT // NODE-01</span>
-            <div class="sim-modes" role="group" aria-label="Simulasi mode tegangan aki">
-              <button type="button" class="mode-btn is-active" data-iot-mode="normal">NORMAL</button>
-              <button type="button" class="mode-btn" data-iot-mode="load">BEBAN</button>
-              <button type="button" class="mode-btn" data-iot-mode="charge">CHARGE</button>
+    <div class="proj-grid" id="proj-grid">
+      <!-- PROJECT 01: IOT -->
+      <article class="proj glass-card reveal-up" data-cat="iot" data-proj="0" style="--stagger: 0">
+        <div class="thumb t-iot">
+          <div class="bar">
+            <b>PRABU.IOT</b>
+            <div class="iot-modes" role="group" aria-label="Mode simulasi tegangan aki">
+              <button type="button" class="m-chip is-active" data-iot="normal">NORMAL</button>
+              <button type="button" class="m-chip" data-iot="load">BEBAN</button>
+              <button type="button" class="m-chip" data-iot="charge">CHARGE</button>
             </div>
           </div>
+          <div class="tbody">
+            <div class="iot-top">
+              <small>BATTERY MONITOR</small>
+              <small class="iot-sub"><em id="iot-amp">1.4</em>A · <em id="iot-temp">33</em>°C</small>
+            </div>
+            <div class="voltage"><span id="volt-num">12.6</span><span>V</span></div>
+            <div class="bars" id="iot-bars"></div>
+            <div class="iot-bottom">
+              <small class="ok" id="iot-status">● NORMAL</small>
+              <small class="iot-rate">LIVE TELEMETRY</small>
+            </div>
+          </div>
+        </div>
 
-          <div class="iot-body">
-            <div class="iot-metrics">
-              <div class="volt-box">
-                <span class="m-lbl">TEGANGAN REAL-TIME</span>
-                <div class="voltage"><span id="volt-val">12.6</span><em>V</em></div>
-                <span class="iot-status ok" id="iot-status">● KONDISI OPTIMAL</span>
+        <div class="proj-meta">
+          <span class="num">01</span>
+          <div>
+            <b>MONITOR TEGANGAN AKI</b>
+            <small>IOT DASHBOARD · PROYEK KULIAH</small>
+          </div>
+          <button class="meta-btn" type="button" data-open-modal="0" aria-label="Lihat detail proyek Monitor Tegangan Aki">⟶</button>
+        </div>
+        <p class="proj-desc">NodeMCU ESP8266, sensor tegangan, dan dashboard web PHP/MySQL dengan indikator kondisi aki secara real-time.</p>
+        <div class="proj-tags">
+          <span>ESP8266</span><span>PHP</span><span>MYSQL</span>
+        </div>
+      </article>
+
+      <!-- PROJECT 02: KAIROLYS -->
+      <article class="proj glass-card reveal-up" data-cat="app" data-proj="1" style="--stagger: 1">
+        <div class="thumb t-kairo" id="kairo-thumb">
+          <div class="bar">
+            <b>KAIROLYS</b>
+            <span class="k-pill-ver">DARK GLASS UI</span>
+          </div>
+          <div class="tbody">
+            <div class="k-island">
+              <span class="k-led"></span>
+              <span id="k-island-lbl">DYNAMIC ISLAND</span>
+              <div class="k-wave" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            </div>
+
+            <div class="k-center">
+              <div class="ring"><em>K</em></div>
+              <div class="k-meta">
+                <b id="k-song">Midnight Glass</b>
+                <small id="k-artist">KairoLys Audio Engine</small>
               </div>
-              <div class="mini-metrics">
-                <div><span>ARUS</span><b id="iot-amp">1.4 A</b></div>
-                <div><span>SUHU</span><b id="iot-temp">33 °C</b></div>
-                <div><span>PING</span><b>24 ms</b></div>
+            </div>
+
+            <div class="k-bar-row">
+              <button type="button" class="k-btn" id="k-prev" aria-label="Lagu sebelumnya">⏮</button>
+              <button type="button" class="k-btn play" id="k-toggle" aria-label="Putar atau jeda">❚❚</button>
+              <button type="button" class="k-btn" id="k-next" aria-label="Lagu berikutnya">⏭</button>
+              <div class="k-track"><span id="k-fill"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="proj-meta">
+          <span class="num">02</span>
+          <div>
+            <b>KAIROLYS</b>
+            <small>APLIKASI MUSIK DESKTOP · DIKEMBANGKAN</small>
+          </div>
+          <button class="meta-btn" type="button" data-open-modal="1" aria-label="Lihat detail proyek Kairolys">⟶</button>
+        </div>
+        <p class="proj-desc">Aplikasi musik desktop dengan antarmuka gelap minimalis, Dynamic Island interaktif, dan dukungan lintas platform.</p>
+        <div class="proj-tags">
+          <span>UI/UX</span><span>DYNAMIC ISLAND</span><span>CROSS-PLATFORM</span>
+        </div>
+      </article>
+
+      <!-- PROJECT 03: ROBLOX GAMES -->
+      <article class="proj glass-card reveal-up" data-cat="game" data-proj="2" style="--stagger: 2">
+        <a class="thumb-link" id="roblox-thumb-link" href="https://roblox-prabbbz.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Buka situs game Roblox ReyyYuzora">
+          <div class="thumb t-game" aria-hidden="true">
+            <div class="bar">
+              <b>ROBLOX CREATOR</b>
+              <em>Home</em><em>Games</em><em>MainYuk</em>
+            </div>
+            <div class="tbody">
+              <small>BUILD • SCRIPT • PLAY</small>
+              <h3>GAME<br>ROBLOX<br>BUATAN SENDIRI</h3>
+              <div class="mini-row">
+                <span class="mini-btn fill">LIHAT GAME</span>
+                <span class="mini-btn">PROFIL ROBLOX</span>
               </div>
-            </div>
-
-            <div class="iot-visuals">
-              <svg class="wave-svg" viewBox="0 0 260 64" preserveAspectRatio="none" aria-hidden="true">
-                <defs>
-                  <linearGradient id="waveGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#ff2a38" stop-opacity="0.45"/>
-                    <stop offset="100%" stop-color="#ff2a38" stop-opacity="0"/>
-                  </linearGradient>
-                </defs>
-                <path id="iot-wave-fill" d="M0,40 Q32,20 65,36 T130,30 T195,38 T260,26 L260,64 L0,64 Z" fill="url(#waveGrad)"/>
-                <path id="iot-wave-line" d="M0,40 Q32,20 65,36 T130,30 T195,38 T260,26" fill="none" stroke="#ff2a38" stroke-width="2.2"/>
-              </svg>
-              <div class="bars" id="iot-bars" aria-hidden="true"></div>
+              <div class="cubes"><i></i><i></i><i></i></div>
             </div>
           </div>
+        </a>
+
+        <div class="proj-meta">
+          <span class="num">03</span>
+          <div>
+            <b>ROBLOX GAMES</b>
+            <small>GAME PORTAL · REYYYUZORA</small>
+          </div>
+          <button class="meta-btn" type="button" data-open-modal="2" aria-label="Lihat detail proyek Roblox Games">⟶</button>
         </div>
-
-        <div class="bento-foot">
-          <p>Sistem pemantauan tegangan aki kendaraan berbasis ESP8266 &amp; dashboard PHP/MySQL. Klik mode di layar untuk simulasi sensor.</p>
-          <div class="tag-row">
-            <span>ESP8266</span><span>PHP</span><span>MYSQL</span><span>TELEMETRY</span>
+        <p class="proj-desc">Situs kumpulan game Roblox buatan sendiri: daftar game, profil Roblox, Discord, dan MainYuk, portal game browser gratis.</p>
+        <div class="proj-bottom-row">
+          <a class="proj-url" id="roblox-proj-url" href="https://roblox-prabbbz.vercel.app/" target="_blank" rel="noopener noreferrer">roblox-prabbbz.vercel.app ↗</a>
+          <div class="proj-tags inline">
+            <span>LUAU</span><span>ROBLOX STUDIO</span>
           </div>
-        </div>
-      </article>
-
-      <!-- BENTO 02: KAIROLYS MUSIC PLAYER (Span 5) -->
-      <article class="bento-card span-5 tilt-card" data-cat="app" data-proj="1">
-        <div class="card-glow" aria-hidden="true"></div>
-        <div class="bento-top">
-          <span class="b-num">02</span>
-          <div class="b-title">
-            <h3>KAIROLYS</h3>
-            <small>DESKTOP &amp; MOBILE MUSIC STREAMER</small>
-          </div>
-          <button class="b-expand" type="button" data-open-modal="1" aria-label="Buka detail Kairolys">DETAIL ↗</button>
-        </div>
-
-        <!-- Interactive Dark Glassmorphic Player -->
-        <div class="sim-screen kairo-sim" id="kairo-sim">
-          <div class="k-island">
-            <span class="k-rec"></span>
-            <span id="k-island-text">DYNAMIC ISLAND · STREAMING</span>
-            <div class="k-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-          </div>
-
-          <div class="k-disc-row">
-            <div class="k-disc" id="k-disc">
-              <div class="k-disc-inner"><span>K</span></div>
-            </div>
-            <div class="k-track-info">
-              <small>KAIROLYS AUDIO ENGINE</small>
-              <b id="k-track-title">01. Midnight Glass</b>
-              <span id="k-track-artist">Prabu Sound Lab · Lossless</span>
-            </div>
-          </div>
-
-          <div class="k-player-bar">
-            <button class="k-ctrl" id="k-prev" type="button" aria-label="Lagu sebelumnya">⏮</button>
-            <button class="k-ctrl main" id="k-play" type="button" aria-label="Putar atau jeda">❚❚</button>
-            <button class="k-ctrl" id="k-next" type="button" aria-label="Lagu berikutnya">⏭</button>
-            <div class="k-seek" id="k-seek" role="slider" aria-label="Progres lagu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="45" tabindex="0">
-              <span id="k-seek-fill"></span>
-            </div>
-          </div>
-        </div>
-
-        <div class="bento-foot">
-          <p>Aplikasi streaming musik bergaya gelap minimalis dengan Dynamic Island interaktif dan antarmuka lintas platform.</p>
-          <div class="tag-row">
-            <span>UI / UX</span><span>GLASSMORPHISM</span><span>CROSS-PLATFORM</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- BENTO 03: ROBLOX GAME PORTAL (Span 7) -->
-      <article class="bento-card span-7 tilt-card" data-cat="game" data-proj="2">
-        <div class="card-glow" aria-hidden="true"></div>
-        <div class="bento-top">
-          <span class="b-num">03</span>
-          <div class="b-title">
-            <h3>ROBLOX GAMES PORTAL</h3>
-            <small>REYYYUZORA · GAME HUB &amp; LUAU SYSTEMS</small>
-          </div>
-          <button class="b-expand" type="button" data-open-modal="2" aria-label="Buka detail Roblox Games">DETAIL ↗</button>
-        </div>
-
-        <div class="sim-screen roblox-sim">
-          <div class="rbx-left">
-            <span class="rbx-badge">● LIVE GAME HUB</span>
-            <h4>BUILD · SCRIPT · PLAY<br>DUNIA ROBLOX KUSTOM</h4>
-            <div class="rbx-tabs" role="group" aria-label="Sorotan fitur Roblox">
-              <button type="button" class="rbx-tab is-active" data-rbx-info="Mekanik gameplay interaktif, sistem koleksi, dan UI kustom berbasis Luau.">GAMEPLAY LUAU</button>
-              <button type="button" class="rbx-tab" data-rbx-info="Desain map atmosferik dengan pencahayaan dinamis dan aset 3D kustom.">MAP &amp; 3D</button>
-              <button type="button" class="rbx-tab" data-rbx-info="Terhubung langsung dengan profil Roblox, Discord komunitas, dan portal MainYuk.">EKOSISTEM WEB</button>
-            </div>
-            <p class="rbx-caption" id="rbx-caption">Mekanik gameplay interaktif, sistem koleksi, dan UI kustom berbasis Luau.</p>
-            <div class="rbx-cta-row">
-              <a class="rbx-btn fill" id="roblox-launch-btn" href="https://roblox-prabbbz.vercel.app/" target="_blank" rel="noopener noreferrer">KUNJUNGI PORTAL ↗</a>
-              <button class="rbx-btn" type="button" data-open-modal="2">ARSITEKTUR</button>
-            </div>
-          </div>
-
-          <div class="rbx-stage" aria-hidden="true">
-            <div class="rbx-orbit"></div>
-            <div class="cubes">
-              <i></i><i></i><i></i><i></i>
-            </div>
-          </div>
-        </div>
-
-        <div class="bento-foot">
-          <p>Portal kumpulan game Roblox buatan sendiri, profil kreator, komunitas Discord, serta integrasi game browser MainYuk.</p>
-          <div class="tag-row">
-            <span>ROBLOX STUDIO</span><span>LUAU</span><span>GAME DESIGN</span><span>VERCEL</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- BENTO 04: INTERACTIVE ARCHITECTURE & STACK RADAR (Span 5) -->
-      <article class="bento-card span-5 bento-lab tilt-card" data-cat="all">
-        <div class="card-glow" aria-hidden="true"></div>
-        <div class="bento-top">
-          <span class="b-num">✦</span>
-          <div class="b-title">
-            <h3>PRABU.LABS</h3>
-            <small>EKSPLORASI TEKNOLOGI &amp; PROTOTIPE</small>
-          </div>
-          <span class="lab-badge">2026</span>
-        </div>
-
-        <div class="lab-matrix">
-          <div class="lab-row">
-            <span>FRONTEND &amp; MOTION</span>
-            <div class="lab-meter"><i style="width: 94%"></i></div>
-            <b>94%</b>
-          </div>
-          <div class="lab-row">
-            <span>IOT &amp; MICROCONTROLLER</span>
-            <div class="lab-meter"><i style="width: 88%"></i></div>
-            <b>88%</b>
-          </div>
-          <div class="lab-row">
-            <span>GAME SCRIPTING (LUAU)</span>
-            <div class="lab-meter"><i style="width: 90%"></i></div>
-            <b>90%</b>
-          </div>
-          <div class="lab-row">
-            <span>UI / UX SYSTEM DESIGN</span>
-            <div class="lab-meter"><i style="width: 92%"></i></div>
-            <b>92%</b>
-          </div>
-        </div>
-
-        <div class="bento-foot">
-          <p>Setiap proyek dibangun dari nol dengan fokus pada kecepatan akses, estetika modern, dan pengalaman pengguna yang intuitif.</p>
-          <a class="inline-link" href="#about">LIHAT SELURUH STACK KEAHLIAN ⟶</a>
         </div>
       </article>
     </div>
   </section>
 
-  <!-- ABOUT & INTERACTIVE WORKFLOW BENTO -->
-  <section class="about-section wrap" id="about">
-    <div class="sec-head">
-      <div>
-        <span class="kicker">02 / KAPABILITAS &amp; PROSES</span>
-        <h2>PENDIDIKAN, KEAHLIAN &amp; ALUR KERJA</h2>
+  <!-- TRIO GRID: EDUCATION & SKILLS | WORKFLOW | QUOTE (Dynamic Glass Panels) -->
+  <section class="trio wrap" id="about">
+    <div class="col glass-card reveal-up" style="--stagger: 0">
+      <span class="col-kicker">02 / PROFIL &amp; STACK</span>
+      <h2>PENDIDIKAN &amp; KEAHLIAN</h2>
+      <h4>PENDIDIKAN</h4>
+      <div class="edu-timeline">
+        <div class="edu">
+          <span class="edu-dot" aria-hidden="true"></span>
+          <div>
+            <b>S1 Informatika</b>
+            <small>Mahasiswa Informatika</small>
+          </div>
+          <em>KINI</em>
+        </div>
+        <div class="edu">
+          <span class="edu-dot" aria-hidden="true"></span>
+          <div>
+            <b>Proyek akademik IoT</b>
+            <small>Monitoring tegangan aki motor</small>
+          </div>
+          <em>KULIAH</em>
+        </div>
       </div>
-      <span class="line"></span>
+
+      <h4>KEAHLIAN <span class="hint-txt">(klik untuk sorot proyek)</span></h4>
+      <div class="chips" id="skill-chips">
+        <button type="button" data-skill="HTML / CSS" data-desc="Struktur semantik, tata letak responsif, & efek glassmorphism modern" data-target="all">HTML / CSS</button>
+        <button type="button" data-skill="JAVASCRIPT" data-desc="Interaktivitas real-time, animasi scroll, & logika antarmuka" data-target="game">JAVASCRIPT</button>
+        <button type="button" data-skill="PHP" data-desc="Pemrosesan data backend & API dashboard Monitor Tegangan Aki" data-target="iot">PHP</button>
+        <button type="button" data-skill="MYSQL" data-desc="Penyimpanan log telemetri sensor tegangan aki secara terstruktur" data-target="iot">MYSQL</button>
+        <button type="button" data-skill="ESP8266" data-desc="Mikrokontroler Wi-Fi pembaca sensor tegangan aki kendaraan" data-target="iot">ESP8266</button>
+        <button type="button" data-skill="JAVA" data-desc="Pemrograman berorientasi objek & dasar pengembangan aplikasi" data-target="app">JAVA</button>
+        <button type="button" data-skill="ANDROID" data-desc="Pengembangan aplikasi mobile & diagnostik perangkat" data-target="app">ANDROID</button>
+        <button type="button" data-skill="UI DESIGN" data-desc="Perancangan antarmuka Kairolys & sistem visual gelap minimalis" data-target="app">UI DESIGN</button>
+        <button type="button" data-skill="ROBLOX STUDIO" data-desc="Pembangunan map 3D, pencahayaan, & desain lingkungan game" data-target="game">ROBLOX STUDIO</button>
+        <button type="button" data-skill="LUAU" data-desc="Scripting sistem gameplay, UI panel, & penyimpanan progres pemain" data-target="game">LUAU</button>
+      </div>
+      <div class="skill-note" id="skill-note" aria-live="polite">
+        <span class="note-dot"></span>
+        <span id="skill-note-text">Klik chip keahlian di atas untuk melihat penerapannya.</span>
+      </div>
     </div>
 
-    <div class="about-bento">
-      <!-- Column 1: Education & Interactive Skill Matrix -->
-      <div class="panel-card tilt-card">
-        <div class="card-glow" aria-hidden="true"></div>
-        <span class="panel-tag">PROFIL AKADEMIK &amp; STACK</span>
-        <h3>PENDIDIKAN &amp; KEAHLIAN</h3>
-
-        <div class="edu-timeline">
-          <div class="edu-item">
-            <span class="edu-dot"></span>
-            <div>
-              <b>S1 Informatika</b>
-              <small>Fokus Rekayasa Perangkat Lunak, Web &amp; Sistem Terdistribusi</small>
-            </div>
-            <em>AKTIF</em>
+    <div class="col col-mid glass-card reveal-up" id="workflow" style="--stagger: 1">
+      <span class="col-kicker">03 / METODOLOGI</span>
+      <h2>ALUR KERJA</h2>
+      <ol class="steps" id="workflow-steps">
+        <li class="step-row">
+          <span class="n">01</span>
+          <span class="ic">⌕</span>
+          <div>
+            <b>PAHAMI</b>
+            <p>Memahami kebutuhan, pengguna, dan tujuan proyek.</p>
           </div>
-          <div class="edu-item">
-            <span class="edu-dot"></span>
-            <div>
-              <b>Riset &amp; Proyek Akademik IoT</b>
-              <small>Sistem Telemetri &amp; Monitoring Tegangan Aki Kendaraan</small>
-            </div>
-            <em>KULIAH</em>
+        </li>
+        <li class="step-row">
+          <span class="n">02</span>
+          <span class="ic">✦</span>
+          <div>
+            <b>RANCANG</b>
+            <p>Menyusun konsep, alur, dan struktur solusi.</p>
           </div>
-        </div>
-
-        <div class="skill-header">
-          <span>PILIH KEAHLIAN UNTUK SOROT PROYEK</span>
-          <button type="button" class="reset-skill" id="reset-skill">RESET</button>
-        </div>
-
-        <div class="chips" id="skill-chips">
-          <button type="button" data-skill="HTML / CSS" data-link="Fondasi tata letak responsif, animasi CSS, & sistem desain" data-target="all">HTML / CSS</button>
-          <button type="button" data-skill="JAVASCRIPT" data-link="Interaktivitas real-time, simulasi DOM, & portal web" data-target="game">JAVASCRIPT</button>
-          <button type="button" data-skill="PHP" data-link="REST endpoint & pemrosesan data dashboard Monitor Aki" data-target="iot">PHP</button>
-          <button type="button" data-skill="MYSQL" data-link="Pencatatan histori pembacaan sensor tegangan" data-target="iot">MYSQL</button>
-          <button type="button" data-skill="ESP8266" data-link="Akuisisi data sensor & pengiriman Wi-Fi IoT" data-target="iot">ESP8266</button>
-          <button type="button" data-skill="JAVA" data-link="Pemrograman berorientasi objek & ekosistem Android" data-target="app">JAVA</button>
-          <button type="button" data-skill="ANDROID" data-link="Pengembangan aplikasi mobile & antarmuka responsif" data-target="app">ANDROID</button>
-          <button type="button" data-skill="UI DESIGN" data-link="Perancangan antarmuka Kairolys & pengalaman visual" data-target="app">UI DESIGN</button>
-          <button type="button" data-skill="ROBLOX STUDIO" data-link="Pembangunan dunia 3D, pencahayaan, & mekanik game" data-target="game">ROBLOX STUDIO</button>
-          <button type="button" data-skill="LUAU" data-link="Scripting gameplay, UI interaktif, & sistem progres" data-target="game">LUAU</button>
-        </div>
-
-        <div class="skill-console" id="skill-readout" aria-live="polite">
-          <span class="console-prompt">&gt;</span>
-          <span id="skill-readout-text">Klik salah satu chip keahlian di atas untuk melihat implementasinya.</span>
-        </div>
-      </div>
-
-      <!-- Column 2: Interactive 5-Step Workflow -->
-      <div class="panel-card tilt-card" id="workflow">
-        <div class="card-glow" aria-hidden="true"></div>
-        <span class="panel-tag">METODOLOGI EKSEKUSI</span>
-        <h3>ALUR KERJA TERSTRUKTUR</h3>
-
-        <ol class="steps" id="workflow-steps">
-          <li class="step-item is-active" data-step="0">
-            <span class="n">01</span>
-            <span class="ic">⌕</span>
-            <div>
-              <b>PAHAMI</b>
-              <p>Memetakan kebutuhan pengguna, batasan teknis, dan tujuan utama proyek.</p>
-            </div>
-          </li>
-          <li class="step-item" data-step="1">
-            <span class="n">02</span>
-            <span class="ic">✦</span>
-            <div>
-              <b>RANCANG</b>
-              <p>Menyusun arsitektur sistem, wireframe antarmuka, dan alur interaksi.</p>
-            </div>
-          </li>
-          <li class="step-item" data-step="2">
-            <span class="n">03</span>
-            <span class="ic">&lt;/&gt;</span>
-            <div>
-              <b>BANGUN</b>
-              <p>Menulis kode bersih, modular, responsif, serta terintegrasi penuh.</p>
-            </div>
-          </li>
-          <li class="step-item" data-step="3">
-            <span class="n">04</span>
-            <span class="ic">✓</span>
-            <div>
-              <b>UJI</b>
-              <p>Menguji performa, keandalan data, dan kenyamanan di berbagai layar.</p>
-            </div>
-          </li>
-          <li class="step-item" data-step="4">
-            <span class="n">05</span>
-            <span class="ic">➤</span>
-            <div>
-              <b>PERBAIKI &amp; RILIS</b>
-              <p>Menyempurnakan detail mikro lalu meluncurkan produk siap pakai.</p>
-            </div>
-          </li>
-        </ol>
-      </div>
-
-      <!-- Column 3: Manifesto Quote Card -->
-      <aside class="panel-card quote-panel tilt-card" id="quote-card">
-        <div class="quote-sheen" aria-hidden="true"></div>
-        <span class="qm">“</span>
-        <p class="quote">Proyek yang baik bukan hanya soal kecanggihan teknologinya, tetapi seberapa nyata masalah yang berhasil diselesaikan.</p>
-        <div class="quote-bottom">
-          <span class="sign">Prabu</span>
-          <p class="qfoot">MARI WUJUDKAN IDE DIGITAL YANG BERDAMPAK. <i>✦</i></p>
-        </div>
-      </aside>
+        </li>
+        <li class="step-row">
+          <span class="n">03</span>
+          <span class="ic">&lt;/&gt;</span>
+          <div>
+            <b>BANGUN</b>
+            <p>Menulis kode yang rapi, responsif, dan mudah dirawat.</p>
+          </div>
+        </li>
+        <li class="step-row">
+          <span class="n">04</span>
+          <span class="ic">✓</span>
+          <div>
+            <b>UJI</b>
+            <p>Mengecek fungsi dan tampilan di berbagai perangkat.</p>
+          </div>
+        </li>
+        <li class="step-row">
+          <span class="n">05</span>
+          <span class="ic">➤</span>
+          <div>
+            <b>PERBAIKI &amp; RILIS</b>
+            <p>Menyempurnakan hasil, lalu meluncurkannya.</p>
+          </div>
+        </li>
+      </ol>
     </div>
+
+    <aside class="col col-quote glass-card reveal-up" id="quote-card" style="--stagger: 2">
+      <span class="qm">“</span>
+      <p class="quote">Proyek yang baik bukan hanya soal teknologinya, tetapi masalah yang berhasil diselesaikan.</p>
+      <span class="sign">Prabu</span>
+      <p class="qfoot">MARI BUAT SESUATU YANG HEBAT BERSAMA. <i>✦</i></p>
+    </aside>
   </section>
 
-  <!-- CONTACT & 3D INTERACTIVE WORKSPACE -->
-  <section class="contact-section wrap" id="contact">
-    <div class="contact-bento">
-      <div class="c-left">
-        <span class="kicker">03 / TERHUBUNG</span>
-        <h2>MARI BEKERJA <i>✦</i><br>BERSAMA</h2>
-        <p>Terbuka untuk kolaborasi pengembangan web, prototipe IoT, aplikasi, maupun proyek game Roblox.</p>
-        <div class="c-cta-row">
-          <a class="btn-primary magnetic" id="cta-link" href="https://roblox-prabbbz.vercel.app/" target="_blank" rel="noopener noreferrer">
-            <span>MULAI DISKUSI</span>
-            <i>⟶</i>
-          </a>
+  <!-- CONTACT GRID -->
+  <section class="contact wrap" id="contact">
+    <div class="c-left reveal-up" style="--stagger: 0">
+      <span class="col-kicker">04 / KOLABORASI</span>
+      <h2>MARI BEKERJA <i>✦</i><br>BERSAMA</h2>
+      <p>Saya terbuka untuk proyek dan kolaborasi baru. Mari buat sesuatu yang berguna.</p>
+      <a class="cta" id="cta-link" href="https://roblox-prabbbz.vercel.app/" target="_blank" rel="noopener noreferrer">
+        <span>⟶</span> TERSEDIA UNTUK KOLABORASI
+      </a>
+    </div>
+
+    <ul class="c-rows reveal-up" id="contact-rows" style="--stagger: 1">
+      <li class="glass-surface">
+        <span class="ic">◎</span>
+        <a id="roblox-contact-link" href="https://roblox-prabbbz.vercel.app/" target="_blank" rel="noopener noreferrer">Situs game Roblox saya</a>
+        <button type="button" class="copy-btn" data-copy="https://roblox-prabbbz.vercel.app/">SALIN</button>
+      </li>
+      <li class="glass-surface">
+        <span class="ic">⌖</span>
+        <span>Indonesia</span>
+      </li>
+    </ul>
+
+    <div class="laptop reveal-up" id="laptop-stage" style="--stagger: 2" aria-hidden="true">
+      <div class="screen glass-surface" id="laptop-screen">
+        <div class="wedge"></div>
+        <div class="scr-top">
+          <span><i class="scr-dot"></i> PRABU.DEV</span>
+          <span>ONLINE</span>
+        </div>
+        <p>KITA BANGUN<br>PENGALAMAN<br>DIGITAL<span class="cursor-blink">_</span></p>
+        <div class="scr-foot">
+          <span>READY TO COLLABORATE</span>
+          <span>2026</span>
         </div>
       </div>
-
-      <ul class="c-rows" id="contact-rows">
-        <li>
-          <span class="ic">◎</span>
-          <div class="c-info">
-            <small>GAME PORTAL</small>
-            <a id="roblox-contact-link" href="https://roblox-prabbbz.vercel.app/" target="_blank" rel="noopener noreferrer">roblox-prabbbz.vercel.app</a>
-          </div>
-          <button type="button" class="copy-btn" data-copy="https://roblox-prabbbz.vercel.app/">SALIN</button>
-        </li>
-        <li>
-          <span class="ic">⌖</span>
-          <div class="c-info">
-            <small>LOKASI</small>
-            <span>Indonesia · UTC+7 (WIB)</span>
-          </div>
-        </li>
-      </ul>
-
-      <div class="laptop" id="laptop-stage" aria-hidden="true">
-        <div class="screen" id="laptop-screen">
-          <div class="wedge"></div>
-          <div class="scr-top">
-            <span><i class="scr-dot"></i> PRABU.WORKSPACE</span>
-            <span>READY</span>
-          </div>
-          <div class="scr-mid">
-            <p>KITA BANGUN<br>PENGALAMAN<br>DIGITAL<span class="cursor-blink">_</span></p>
-          </div>
-          <div class="scr-term">
-            <span>$ status --check</span>
-            <span class="ok">● ALL SYSTEMS OPERATIONAL</span>
-          </div>
-        </div>
-        <div class="base"></div>
-      </div>
+      <div class="base"></div>
     </div>
   </section>
 </main>
 
 <footer class="site-footer wrap">
-  <span>© <span id="current-year">2026</span> PRABU — PORTFOLIO</span>
+  <span>© <span id="current-year">2026</span> PRABU</span>
   <a href="#home">KEMBALI KE ATAS ↑</a>
 </footer>
 
 <!-- MODAL DETAIL PROYEK -->
-<dialog class="pmodal" id="project-modal" aria-labelledby="modal-title">
+<dialog class="pmodal glass-surface" id="project-modal" aria-labelledby="modal-title">
   <div class="pmodal-box">
     <div class="pmodal-top">
       <span class="pmodal-num" id="modal-num">01</span>
       <span class="pmodal-cat" id="modal-cat">IOT DASHBOARD</span>
-      <button class="pmodal-close" id="modal-close" type="button" aria-label="Tutup modal">✕</button>
+      <button class="pmodal-close" id="modal-close" type="button" aria-label="Tutup detail proyek">✕</button>
     </div>
     <h3 id="modal-title">Judul Proyek</h3>
     <p class="pmodal-summary" id="modal-summary"></p>
