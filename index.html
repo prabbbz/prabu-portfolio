@@ -9,84 +9,335 @@
 <meta property="og:description" content="Mengubah ide menjadi pengalaman digital yang berguna.">
 <title>Prabu — Portofolio</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Mrs+Saint+Delafield&family=Oswald:wght@300;400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Mrs+Saint+Delafield&family=Oswald:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <script src="site-config.js" defer></script>
 <script src="script.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Lewati ke konten</a>
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
-<header class="topbar wrap">
-  <div class="tb-left"><b>WEB DEVELOPER</b><span>IOT &amp; GAME CREATOR</span></div>
-  <div class="tb-right">TERSEDIA UNTUK KOLABORASI <i>✦</i></div>
+
+<header class="topbar-shell" id="topbar">
+  <div class="topbar wrap">
+    <a class="tb-left" href="#home" aria-label="Kembali ke beranda Prabu">
+      <b>PRABU<span class="dot">.</span>DEV</b>
+      <span>WEB · IOT · GAME CREATOR</span>
+    </a>
+
+    <nav class="tb-nav" aria-label="Navigasi utama">
+      <a href="#projects" data-nav="projects">PROYEK</a>
+      <a href="#about" data-nav="about">KEAHLIAN</a>
+      <a href="#workflow" data-nav="about">ALUR</a>
+      <a href="#contact" data-nav="contact">KONTAK</a>
+    </nav>
+
+    <a class="tb-right" href="#contact">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span>TERSEDIA UNTUK KOLABORASI</span>
+      <i>✦</i>
+    </a>
+  </div>
 </header>
+
 <main id="main">
   <section class="hero wrap" id="home">
+    <div class="hero-grid-bg" aria-hidden="true">
+      <span class="hud-tick tl">+</span>
+      <span class="hud-tick tr">+</span>
+      <span class="hud-tick bl">+</span>
+      <span class="hud-tick br">+</span>
+    </div>
+
     <p class="giant" aria-hidden="true"><span id="giant">PORTFOLIO</span></p>
     <div class="glow" aria-hidden="true"></div>
-    <div class="vwrap" aria-hidden="true"><video class="hero-video" autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="auto" poster="assets/hero-poster.jpg?v=2"><source src="assets/hero.mp4?v=2" type="video/mp4"></video></div>
+    <div class="vwrap" aria-hidden="true">
+      <video class="hero-video" autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="auto" poster="assets/hero-poster.jpg?v=2">
+        <source src="assets/hero.mp4?v=2" type="video/mp4">
+      </video>
+    </div>
     <div class="hero-shade" aria-hidden="true"></div>
+
     <div class="hero-left">
       <p class="script">Halo, saya</p>
-      <h1>PRABU</h1>
+      <h1 id="hero-name">PRABU</h1>
       <p class="role">WEB DEVELOPER &amp; IOT / GAME CREATOR</p>
       <p class="intro">Saya membangun web, aplikasi, sistem IoT, dan game yang rapi, berguna, dan menyenangkan dipakai. Selalu belajar teknologi baru lalu menerapkannya ke proyek nyata.</p>
-      <p class="avail"><i></i> BERBASIS DI INDONESIA</p>
+      <div class="avail-row">
+        <p class="avail"><i></i> BERBASIS DI INDONESIA</p>
+        <span class="live-clock" id="live-clock" aria-label="Waktu lokal Indonesia">WIB --:--</span>
+      </div>
     </div>
-    <div class="badge"><span class="star-circle">✦</span><p>Mengubah ide menjadi<br>pengalaman digital<br>yang berguna.</p></div>
-    <ul class="stats">
-      <li><b>03</b><span>PROYEK<br>PILIHAN</span></li>
-      <li><b>04</b><span>BIDANG<br>DIJELAJAHI</span></li>
-      <li><b>01</b><span>SITUS GAME<br>ROBLOX</span></li>
-    </ul>
-  </section>
-  <div class="ticker" aria-hidden="true"><div class="track"><span>WEB DEVELOPMENT</span><span class="st">✦</span><span>IOT SYSTEM</span><span class="st">✦</span><span>GAME DESIGN</span><span class="st">✦</span><span>APPLICATIONS</span><span class="st">✦</span><span>UI ENGINEERING</span><span class="st">✦</span><span>WEB DEVELOPMENT</span><span class="st">✦</span><span>IOT SYSTEM</span><span class="st">✦</span><span>GAME DESIGN</span><span class="st">✦</span><span>APPLICATIONS</span><span class="st">✦</span><span>UI ENGINEERING</span><span class="st">✦</span></div></div>
 
+    <div class="badge">
+      <span class="star-circle">✦</span>
+      <p>Mengubah ide menjadi<br>pengalaman digital<br>yang berguna.</p>
+    </div>
+
+    <ul class="stats">
+      <li class="stat-card">
+        <b>03</b>
+        <span>PROYEK<br>PILIHAN</span>
+      </li>
+      <li class="stat-card">
+        <b>04</b>
+        <span>BIDANG<br>DIJELAJAHI</span>
+      </li>
+      <li class="stat-card">
+        <b>01</b>
+        <span>SITUS GAME<br>ROBLOX</span>
+      </li>
+    </ul>
+
+    <a class="scroll-cue" href="#projects" aria-label="Gulir ke bagian proyek">
+      <span>SCROLL</span>
+      <i></i>
+    </a>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="track">
+      <span>WEB DEVELOPMENT</span><span class="st">✦</span>
+      <span>IOT SYSTEM</span><span class="st">✦</span>
+      <span>GAME DESIGN</span><span class="st">✦</span>
+      <span>APPLICATIONS</span><span class="st">✦</span>
+      <span>UI ENGINEERING</span><span class="st">✦</span>
+      <span>WEB DEVELOPMENT</span><span class="st">✦</span>
+      <span>IOT SYSTEM</span><span class="st">✦</span>
+      <span>GAME DESIGN</span><span class="st">✦</span>
+      <span>APPLICATIONS</span><span class="st">✦</span>
+      <span>UI ENGINEERING</span><span class="st">✦</span>
+    </div>
+  </div>
 
   <section class="projects wrap" id="projects">
-    <div class="sec-head"><h2>PROYEK PILIHAN</h2><span class="line"></span><a href="#contact">HUBUNGI SAYA <i>⟶</i></a></div>
-    <div class="proj-grid">
-      <article class="proj">
-        <div class="thumb t-iot" aria-hidden="true"><div class="bar"><b>PRABU.IOT</b><u></u><u></u><u></u></div><div class="tbody"><small>BATTERY MONITOR</small><div class="voltage">12.6<span>V</span></div><div class="bars"></div><small class="ok">● NORMAL</small></div></div>
-        <div class="proj-meta"><span class="num">01</span><div><b>MONITOR TEGANGAN AKI</b><small>IOT DASHBOARD · PROYEK KULIAH</small></div><a href="#contact" aria-label="Tanyakan detail proyek monitoring aki">⟶</a></div>
-        <p class="proj-desc">NodeMCU ESP8266, sensor tegangan, dan dashboard web PHP/MySQL dengan indikator kondisi aki.</p>
+    <div class="sec-head">
+      <div class="sec-title-group">
+        <span class="sec-kicker">01 / KARYA TERPILIH</span>
+        <h2>PROYEK PILIHAN</h2>
+      </div>
+      <span class="line"></span>
+      <div class="filter-bar" role="tablist" aria-label="Filter kategori proyek">
+        <button class="f-btn is-active" type="button" data-filter="all">SEMUA</button>
+        <button class="f-btn" type="button" data-filter="iot">IOT</button>
+        <button class="f-btn" type="button" data-filter="app">APLIKASI</button>
+        <button class="f-btn" type="button" data-filter="game">GAME</button>
+      </div>
+      <a class="sec-cta" href="#contact">HUBUNGI SAYA <i>⟶</i></a>
+    </div>
+
+    <div class="proj-grid" id="proj-grid">
+      <!-- PROYEK 01 -->
+      <article class="proj" data-cat="iot" data-proj="0">
+        <div class="thumb t-iot" data-open-modal="0" role="button" tabindex="0" aria-label="Lihat detail proyek Monitor Tegangan Aki">
+          <div class="bar">
+            <b>PRABU.IOT</b>
+            <span class="chip-mini">ESP8266</span>
+            <u></u><u></u>
+          </div>
+          <div class="tbody">
+            <div class="iot-top">
+              <small>BATTERY TELEMETRY</small>
+              <span class="iot-pill">LIVE</span>
+            </div>
+            <div class="iot-readout">
+              <div class="voltage">12.6<span>V</span></div>
+              <div class="iot-sub">
+                <span><em id="iot-amp">1.4</em> A</span>
+                <span><em id="iot-temp">34</em>°C</span>
+              </div>
+            </div>
+            <div class="bars"></div>
+            <div class="iot-foot">
+              <small class="ok">● NORMAL · STABIL</small>
+              <small class="iot-ping">1.6s SYNC</small>
+            </div>
+          </div>
+        </div>
+        <div class="proj-meta">
+          <span class="num">01</span>
+          <div>
+            <b>MONITOR TEGANGAN AKI</b>
+            <small>IOT DASHBOARD · PROYEK KULIAH</small>
+          </div>
+          <button class="proj-arrow" type="button" data-open-modal="0" aria-label="Buka detail Monitor Tegangan Aki">⟶</button>
+        </div>
+        <p class="proj-desc">NodeMCU ESP8266, sensor tegangan, dan dashboard web PHP/MySQL dengan indikator kondisi aki secara real-time.</p>
+        <div class="proj-tags">
+          <span>ESP8266</span><span>PHP</span><span>MYSQL</span>
+        </div>
       </article>
-      <article class="proj">
-        <div class="thumb t-light" aria-hidden="true"><div class="bar"><b>KAIROLYS</b><u></u><u></u><u></u></div><div class="tbody"><div class="ring"><em>K</em></div><div class="tline"><i></i><i></i></div></div></div>
-        <div class="proj-meta"><span class="num">02</span><div><b>KAIROLYS</b><small>APLIKASI MUSIK DESKTOP · DIKEMBANGKAN</small></div><a href="#contact" aria-label="Tanyakan detail proyek Kairolys">⟶</a></div>
-        <p class="proj-desc">Aplikasi musik desktop dengan antarmuka konsisten dan dukungan lintas platform.</p>
+
+      <!-- PROYEK 02 -->
+      <article class="proj" data-cat="app" data-proj="1">
+        <div class="thumb t-light" data-open-modal="1" role="button" tabindex="0" aria-label="Lihat detail proyek Kairolys">
+          <div class="bar">
+            <b>KAIROLYS</b>
+            <span class="chip-mini light">v0.8</span>
+            <u></u><u></u>
+          </div>
+          <div class="tbody">
+            <div class="k-island" id="k-island">
+              <span class="k-dot"></span>
+              <span class="k-status">NOW STREAMING</span>
+              <div class="k-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="ring-wrap">
+              <div class="ring"><em>K</em></div>
+            </div>
+            <div class="k-controls">
+              <div class="k-progress"><span id="k-prog-bar"></span></div>
+              <button class="k-play" id="k-play-btn" type="button" aria-label="Putar atau jeda animasi pemutar Kairolys">❚❚</button>
+            </div>
+          </div>
+        </div>
+        <div class="proj-meta">
+          <span class="num">02</span>
+          <div>
+            <b>KAIROLYS</b>
+            <small>APLIKASI MUSIK DESKTOP · DIKEMBANGKAN</small>
+          </div>
+          <button class="proj-arrow" type="button" data-open-modal="1" aria-label="Buka detail Kairolys">⟶</button>
+        </div>
+        <p class="proj-desc">Aplikasi musik desktop dengan antarmuka gelap-minimalis, Dynamic Island interaktif, dan dukungan lintas platform.</p>
+        <div class="proj-tags">
+          <span>UI/UX</span><span>DESKTOP APP</span><span>STREAMING</span>
+        </div>
       </article>
-      <article class="proj">
-        <a class="thumb-link" href="https://roblox-prabbbz.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Buka situs game Roblox ReyyYuzora"><div class="thumb t-game" aria-hidden="true"><div class="bar"><b>ROBLOX CREATOR</b><em>Home</em><em>Games</em><em>MainYuk</em></div><div class="tbody"><small>BUILD • SCRIPT • PLAY</small><h3>GAME<br>ROBLOX<br>BUATAN SENDIRI</h3><div class="mini-row"><span class="mini-btn fill">LIHAT GAME</span><span class="mini-btn">PROFIL ROBLOX</span></div><div class="cubes"><i></i><i></i><i></i></div></div></div></a>
-        <div class="proj-meta"><span class="num">03</span><div><b>ROBLOX GAMES</b><small>GAME PORTAL · REYYYUZORA</small></div><a href="https://roblox-prabbbz.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Buka situs game Roblox">⟶</a></div>
+
+      <!-- PROYEK 03 -->
+      <article class="proj" data-cat="game" data-proj="2">
+        <a class="thumb-link" id="roblox-thumb-link" href="https://roblox-prabbbz.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Buka situs game Roblox ReyyYuzora">
+          <div class="thumb t-game" aria-hidden="true">
+            <div class="bar">
+              <b>ROBLOX CREATOR</b>
+              <em>Home</em><em>Games</em><em>MainYuk</em>
+            </div>
+            <div class="tbody">
+              <small>BUILD • SCRIPT • PLAY</small>
+              <h3>GAME<br>ROBLOX<br>BUATAN SENDIRI</h3>
+              <div class="mini-row">
+                <span class="mini-btn fill">LIHAT GAME</span>
+                <span class="mini-btn">PROFIL ROBLOX</span>
+              </div>
+              <div class="cubes"><i></i><i></i><i></i></div>
+            </div>
+          </div>
+        </a>
+        <div class="proj-meta">
+          <span class="num">03</span>
+          <div>
+            <b>ROBLOX GAMES</b>
+            <small>GAME PORTAL · REYYYUZORA</small>
+          </div>
+          <button class="proj-arrow" type="button" data-open-modal="2" aria-label="Buka detail Roblox Games">⟶</button>
+        </div>
         <p class="proj-desc">Situs kumpulan game Roblox buatan sendiri: daftar game, profil Roblox, Discord, dan MainYuk, portal game browser gratis.</p>
-        <a class="proj-url" href="https://roblox-prabbbz.vercel.app/" target="_blank" rel="noopener noreferrer">roblox-prabbbz.vercel.app ↗</a>
+        <div class="proj-foot-row">
+          <a class="proj-url" id="roblox-proj-url" href="https://roblox-prabbbz.vercel.app/" target="_blank" rel="noopener noreferrer">roblox-prabbbz.vercel.app ↗</a>
+          <div class="proj-tags">
+            <span>LUAU</span><span>ROBLOX STUDIO</span>
+          </div>
+        </div>
       </article>
     </div>
   </section>
 
   <section class="trio wrap" id="about">
-    <div class="col">
+    <div class="col col-edu">
+      <span class="col-kicker">02 / PROFIL &amp; STACK</span>
       <h2>PENDIDIKAN &amp; KEAHLIAN</h2>
       <h4>PENDIDIKAN</h4>
-      <div class="edu"><div><b>S1 Informatika</b><small>Mahasiswa Informatika</small></div><em>KINI</em></div>
-      <div class="edu"><div><b>Proyek akademik IoT</b><small>Monitoring tegangan aki motor</small></div><em>KULIAH</em></div>
-      <h4>KEAHLIAN</h4>
-      <div class="chips"><span>HTML / CSS</span><span>JAVASCRIPT</span><span>PHP</span><span>MYSQL</span><span>ESP8266</span><span>JAVA</span><span>ANDROID</span><span>UI DESIGN</span><span>ROBLOX STUDIO</span><span>LUAU</span></div>
+      <div class="edu-list">
+        <div class="edu">
+          <span class="edu-node" aria-hidden="true"></span>
+          <div>
+            <b>S1 Informatika</b>
+            <small>Mahasiswa Informatika</small>
+          </div>
+          <em>KINI</em>
+        </div>
+        <div class="edu">
+          <span class="edu-node" aria-hidden="true"></span>
+          <div>
+            <b>Proyek akademik IoT</b>
+            <small>Monitoring tegangan aki motor</small>
+          </div>
+          <em>KULIAH</em>
+        </div>
+      </div>
+
+      <h4>KEAHLIAN <span class="hint-inline">(klik untuk lihat keterkaitan)</span></h4>
+      <div class="chips" id="skill-chips">
+        <button type="button" data-skill="HTML / CSS" data-link="Semua proyek web & antarmuka portofolio" data-target="all">HTML / CSS</button>
+        <button type="button" data-skill="JAVASCRIPT" data-link="Interaktivitas portal Roblox & web modern" data-target="game">JAVASCRIPT</button>
+        <button type="button" data-skill="PHP" data-link="Backend API & dashboard Monitor Tegangan Aki" data-target="iot">PHP</button>
+        <button type="button" data-skill="MYSQL" data-link="Penyimpanan log telemetri sensor aki" data-target="iot">MYSQL</button>
+        <button type="button" data-skill="ESP8266" data-link="Mikrokontroler Wi-Fi pada Monitor Tegangan Aki" data-target="iot">ESP8266</button>
+        <button type="button" data-skill="JAVA" data-link="Pemrograman berorientasi objek & dasar Android" data-target="app">JAVA</button>
+        <button type="button" data-skill="ANDROID" data-link="Pengembangan aplikasi mobile & diagnostik perangkat" data-target="app">ANDROID</button>
+        <button type="button" data-skill="UI DESIGN" data-link="Desain antarmuka Kairolys & portal game" data-target="app">UI DESIGN</button>
+        <button type="button" data-skill="ROBLOX STUDIO" data-link="Pembangunan map, sistem & aset game Roblox" data-target="game">ROBLOX STUDIO</button>
+        <button type="button" data-skill="LUAU" data-link="Scripting gameplay, UI & DataStore Roblox" data-target="game">LUAU</button>
+      </div>
+      <div class="skill-readout" id="skill-readout" aria-live="polite">
+        <span class="sr-dot"></span>
+        <span id="skill-readout-text">Pilih keahlian untuk melihat penerapannya di proyek.</span>
+      </div>
     </div>
-    <div class="col col-mid">
+
+    <div class="col col-mid" id="workflow">
+      <span class="col-kicker">03 / METODOLOGI</span>
       <h2>ALUR KERJA</h2>
       <ol class="steps">
-        <li><span class="n">01</span><span class="ic">⌕</span><div><b>PAHAMI</b><p>Memahami kebutuhan, pengguna, dan tujuan proyek.</p></div></li>
-        <li><span class="n">02</span><span class="ic">✦</span><div><b>RANCANG</b><p>Menyusun konsep, alur, dan struktur solusi.</p></div></li>
-        <li><span class="n">03</span><span class="ic">&lt;/&gt;</span><div><b>BANGUN</b><p>Menulis kode yang rapi, responsif, dan mudah dirawat.</p></div></li>
-        <li><span class="n">04</span><span class="ic">✓</span><div><b>UJI</b><p>Mengecek fungsi dan tampilan di berbagai perangkat.</p></div></li>
-        <li><span class="n">05</span><span class="ic">➤</span><div><b>PERBAIKI &amp; RILIS</b><p>Menyempurnakan hasil, lalu meluncurkannya.</p></div></li>
+        <li>
+          <span class="n">01</span>
+          <span class="ic">⌕</span>
+          <div>
+            <b>PAHAMI</b>
+            <p>Memahami kebutuhan, pengguna, dan tujuan proyek.</p>
+          </div>
+        </li>
+        <li>
+          <span class="n">02</span>
+          <span class="ic">✦</span>
+          <div>
+            <b>RANCANG</b>
+            <p>Menyusun konsep, alur, dan struktur solusi.</p>
+          </div>
+        </li>
+        <li>
+          <span class="n">03</span>
+          <span class="ic">&lt;/&gt;</span>
+          <div>
+            <b>BANGUN</b>
+            <p>Menulis kode yang rapi, responsif, dan mudah dirawat.</p>
+          </div>
+        </li>
+        <li>
+          <span class="n">04</span>
+          <span class="ic">✓</span>
+          <div>
+            <b>UJI</b>
+            <p>Mengecek fungsi dan tampilan di berbagai perangkat.</p>
+          </div>
+        </li>
+        <li>
+          <span class="n">05</span>
+          <span class="ic">➤</span>
+          <div>
+            <b>PERBAIKI &amp; RILIS</b>
+            <p>Menyempurnakan hasil, lalu meluncurkannya.</p>
+          </div>
+        </li>
       </ol>
     </div>
-    <aside class="col col-quote">
+
+    <aside class="col col-quote" id="quote-card">
+      <div class="quote-sheen" aria-hidden="true"></div>
       <span class="qm">“</span>
       <p class="quote">Proyek yang baik bukan hanya soal teknologinya, tetapi masalah yang berhasil diselesaikan.</p>
       <span class="sign">Prabu</span>
@@ -96,17 +347,65 @@
 
   <section class="contact wrap" id="contact">
     <div class="c-left">
+      <span class="col-kicker">04 / KOLABORASI</span>
       <h2>MARI BEKERJA <i>✦</i><br>BERSAMA</h2>
       <p>Saya terbuka untuk proyek dan kolaborasi baru. Mari buat sesuatu yang berguna.</p>
-      <a class="cta" id="cta-link" href="https://roblox-prabbbz.vercel.app/" target="_blank" rel="noopener noreferrer"><span>⟶</span> TERSEDIA UNTUK KOLABORASI</a>
+      <a class="cta" id="cta-link" href="https://roblox-prabbbz.vercel.app/" target="_blank" rel="noopener noreferrer">
+        <span>⟶</span> TERSEDIA UNTUK KOLABORASI
+      </a>
     </div>
+
     <ul class="c-rows" id="contact-rows">
-      <li><span class="ic">◎</span><a href="https://roblox-prabbbz.vercel.app/" target="_blank" rel="noopener noreferrer">Situs game Roblox saya</a></li>
-      <li><span class="ic">⌖</span><span>Indonesia</span></li>
+      <li>
+        <span class="ic">◎</span>
+        <a id="roblox-contact-link" href="https://roblox-prabbbz.vercel.app/" target="_blank" rel="noopener noreferrer">Situs game Roblox saya</a>
+      </li>
+      <li>
+        <span class="ic">⌖</span>
+        <span>Indonesia</span>
+      </li>
     </ul>
-    <div class="laptop" aria-hidden="true"><div class="screen"><div class="wedge"></div><p>KITA BANGUN<br>PENGALAMAN<br>DIGITAL</p></div><div class="base"></div></div>
+
+    <div class="laptop" id="laptop-stage" aria-hidden="true">
+      <div class="screen" id="laptop-screen">
+        <div class="wedge"></div>
+        <div class="scr-top">
+          <span class="scr-dot"></span>
+          <span>PRABU.WORKSPACE</span>
+        </div>
+        <p>KITA BANGUN<br>PENGALAMAN<br>DIGITAL<span class="cursor-blink">_</span></p>
+        <div class="scr-bar">
+          <span>STATUS: ONLINE</span>
+          <span>2026</span>
+        </div>
+      </div>
+      <div class="base"></div>
+    </div>
   </section>
 </main>
-<footer class="site-footer wrap"><span>© <span id="current-year">2026</span> PRABU</span><a href="#home">KEMBALI KE ATAS ↑</a></footer>
+
+<footer class="site-footer wrap">
+  <span>© <span id="current-year">2026</span> PRABU · DIBANGUN DENGAN PRESISI</span>
+  <a href="#home">KEMBALI KE ATAS ↑</a>
+</footer>
+
+<!-- Modal Detail Proyek -->
+<dialog class="pmodal" id="project-modal" aria-labelledby="modal-title">
+  <div class="pmodal-box">
+    <div class="pmodal-top">
+      <span class="pmodal-num" id="modal-num">01</span>
+      <span class="pmodal-cat" id="modal-cat">IOT DASHBOARD</span>
+      <button class="pmodal-close" id="modal-close" type="button" aria-label="Tutup detail proyek">✕</button>
+    </div>
+    <h3 id="modal-title">Judul Proyek</h3>
+    <p class="pmodal-summary" id="modal-summary"></p>
+    <ul class="pmodal-points" id="modal-points"></ul>
+    <div class="pmodal-tags" id="modal-tags"></div>
+    <div class="pmodal-actions">
+      <a class="pmodal-btn primary" id="modal-primary" href="#contact">DISKUSIKAN PROYEK ⟶</a>
+      <button class="pmodal-btn ghost" id="modal-cancel" type="button">TUTUP</button>
+    </div>
+  </div>
+</dialog>
 </body>
 </html>

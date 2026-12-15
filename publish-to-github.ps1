@@ -55,9 +55,6 @@ if ($diffExit -eq 1) {
 }
 
 Write-Host '[3/5] Memastikan repository GitHub tersedia...' -ForegroundColor Yellow
-# Hindari `gh repo view` untuk mendeteksi repository yang belum ada:
-# pada PowerShell tertentu, pesan stderr dari gh dapat menghentikan skrip
-# sebelum `$LASTEXITCODE` sempat diperiksa.
 $repoNames = @(gh repo list $username --limit 100 --json name --jq '.[].name' 2>$null)
 $repoListExit = $LASTEXITCODE
 if ($repoListExit -ne 0) {
