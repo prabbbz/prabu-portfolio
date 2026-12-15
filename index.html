@@ -3,97 +3,105 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f6f7fb">
+<meta name="theme-color" content="#050505">
 <meta name="description" content="Portofolio Prabu: web, aplikasi, Internet of Things, dan game Roblox.">
 <meta property="og:title" content="Prabu — Portofolio">
-<meta property="og:description" content="Mengubah ide menjadi web, aplikasi, dan game yang benar-benar dipakai.">
+<meta property="og:description" content="Mengubah ide menjadi pengalaman digital yang berguna.">
 <title>Prabu — Portofolio</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Mrs+Saint+Delafield&family=Oswald:wght@300;400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <script src="site-config.js" defer></script>
 <script src="script.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Lewati ke konten</a>
-<header class="site-header">
-  <a class="brand" href="#home" aria-label="Prabu, kembali ke beranda">prabu<i>.</i></a>
-  <button class="menu-toggle" aria-label="Buka navigasi" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span></button>
-  <nav class="nav" id="primary-nav" aria-label="Navigasi utama">
-    <a href="#about">Tentang</a><a href="#expertise">Keahlian</a><a href="#projects">Proyek</a><a href="#contact" class="nav-contact">Hubungi saya</a>
-  </nav>
+<header class="topbar wrap">
+  <div class="tb-left"><b>WEB DEVELOPER</b><span>IOT &amp; GAME CREATOR</span></div>
+  <div class="tb-right">TERSEDIA UNTUK KOLABORASI <i>✦</i></div>
 </header>
 <main id="main">
   <section class="hero wrap" id="home">
-    <div class="hero-copy">
-      <p class="chip-status"><span class="status-dot"></span> Terbuka untuk kolaborasi</p>
-      <h1>Saya Prabu. <span class="dim">Saya mengubah ide menjadi web, aplikasi, dan game yang benar-benar dipakai.</span></h1>
-      <p class="lead">Mahasiswa Informatika yang suka membangun: dari dashboard IoT dan aplikasi desktop sampai game di Roblox.</p>
-      <div class="hero-actions"><a class="btn btn-primary" href="#projects">Lihat proyek <span>→</span></a><a class="btn btn-ghost" href="#about">Kenali saya</a></div>
+    <p class="giant" aria-hidden="true"><span id="giant">PORTFOLIO</span></p>
+    <div class="vwrap" aria-hidden="true"><video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.jpg"><source src="assets/hero.mp4" type="video/mp4"></video></div>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="hero-left">
+      <p class="script">Halo, saya</p>
+      <h1>PRABU</h1>
+      <p class="role">WEB DEVELOPER &amp; IOT / GAME CREATOR</p>
+      <p class="intro">Saya membangun web, aplikasi, sistem IoT, dan game yang rapi, berguna, dan menyenangkan dipakai. Selalu belajar teknologi baru lalu menerapkannya ke proyek nyata.</p>
+      <p class="avail"><i></i> BERBASIS DI INDONESIA</p>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <div class="live">
-        <div class="live-top"><b>Monitor aki motor</b><span class="pill pill-live"><i></i> Langsung</span></div>
-        <div class="voltage-readout">12.6<span>V</span></div>
-        <div class="screen-chart"></div>
-        <div class="live-top live-foot"><span>Status tegangan</span><span class="pill">Normal</span></div>
-      </div>
-      <div class="float-chip fc-a">Roblox · Luau</div>
-      <div class="float-chip fc-b">ESP8266 · PHP</div>
-      <div class="float-chip fc-c">HTML · CSS · JS</div>
-    </div>
+    <div class="badge"><span class="star-circle">✦</span><p>Mengubah ide menjadi<br>pengalaman digital<br>yang berguna.</p></div>
+    <ul class="stats">
+      <li><b>03</b><span>PROYEK<br>PILIHAN</span></li>
+      <li><b>04</b><span>BIDANG<br>DIJELAJAHI</span></li>
+      <li><b>01</b><span>GAME<br>DI ROBLOX</span></li>
+    </ul>
   </section>
 
-  <section class="section wrap" id="about">
-    <div class="about-grid">
-      <div class="about-title"><h2>Belajar dengan cara membangun.</h2></div>
-      <div class="about-body">
-        <p>Saya Prabu, berlatar belakang Informatika. Saya menjelajahi antarmuka web dan aplikasi, sistem monitoring berbasis IoT, dan pengalaman interaktif di Roblox.</p>
-        <p>Cara kerja saya sederhana: pahami kebutuhan, rancang solusi, uji, lalu perbaiki. Setiap proyek jadi kesempatan untuk belajar sesuatu yang baru.</p>
-        <dl class="facts"><div><dt>Fokus</dt><dd>Membangun, belajar, memperbaiki</dd></div><div><dt>Bidang</dt><dd>Web, aplikasi, IoT, game</dd></div><div><dt>Lokasi</dt><dd>Indonesia</dd></div></dl>
-      </div>
-    </div>
-  </section>
-
-  <section class="section wrap" id="expertise">
-    <div class="section-head"><h2>Yang sedang saya pelajari dan gunakan</h2><p>Teknologi dari proyek kuliah dan proyek mandiri. Levelnya terus berkembang.</p></div>
-    <div class="skill-grid">
-      <article class="skill-card"><div class="skill-icon">⌘</div><h3>Web</h3><p>Halaman responsif dengan struktur, tampilan, dan interaksi yang rapi.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div></article>
-      <article class="skill-card"><div class="skill-icon">▣</div><h3>Aplikasi</h3><p>Membangun aplikasi dan memindahkan antarmuka ke platform lain.</p><div class="tags"><span>UI</span><span>Java</span><span>Android</span></div></article>
-      <article class="skill-card"><div class="skill-icon">⌁</div><h3>Internet of Things</h3><p>Mikrokontroler, sensor, indikator, dan dashboard monitoring.</p><div class="tags"><span>ESP8266</span><span>PHP</span><span>MySQL</span></div></article>
-      <article class="skill-card"><div class="skill-icon">◇</div><h3>Game</h3><p>Sistem gameplay dan pengalaman interaktif di Roblox Studio.</p><div class="tags"><span>Roblox Studio</span><span>Luau</span></div></article>
-    </div>
-  </section>
-
-  <section class="section wrap" id="projects">
-    <div class="section-head"><h2>Proyek pilihan</h2><p>Proyek kuliah dan eksplorasi mandiri. Status akan saya perbarui seiring perkembangan.</p></div>
-    <div class="project-list">
-      <article class="project-card">
-        <div class="project-visual v-blue" aria-hidden="true"><div class="live live-sm"><div class="live-top"><b>Monitor aki</b><span class="pill pill-live"><i></i> Langsung</span></div><div class="voltage-readout">12.6<span>V</span></div><div class="screen-chart"></div></div></div>
-        <div class="project-info"><span class="status">Proyek kuliah</span><h3>Sistem monitoring tegangan aki motor</h3><p>Sistem monitoring tegangan aki kendaraan berbasis IoT dengan NodeMCU ESP8266 dan sensor tegangan. Data tampil di dashboard web lengkap dengan indikator kondisi.</p><div class="tags"><span>NodeMCU ESP8266</span><span>PHP / MySQL</span><span>Dashboard</span></div><a class="project-link" href="#contact">Tanyakan detail proyek →</a></div>
+  <section class="projects wrap" id="projects">
+    <div class="sec-head"><h2>PROYEK PILIHAN</h2><span class="line"></span><a href="#contact">HUBUNGI SAYA <i>⟶</i></a></div>
+    <div class="proj-grid">
+      <article class="proj">
+        <div class="thumb t-iot" aria-hidden="true"><div class="bar"><b>PRABU.IOT</b><u></u><u></u><u></u></div><div class="tbody"><small>BATTERY MONITOR</small><div class="voltage">12.6<span>V</span></div><div class="bars"></div><small class="ok">● NORMAL</small></div></div>
+        <div class="proj-meta"><span class="num">01</span><div><b>MONITOR TEGANGAN AKI</b><small>IOT DASHBOARD · PROYEK KULIAH</small></div><a href="#contact" aria-label="Tanyakan detail proyek monitoring aki">⟶</a></div>
+        <p class="proj-desc">NodeMCU ESP8266, sensor tegangan, dan dashboard web PHP/MySQL dengan indikator kondisi aki.</p>
       </article>
-      <article class="project-card">
-        <div class="project-visual v-sun" aria-hidden="true"><div class="music"><div class="art-ring"></div><div class="art-core">K</div><div class="music-lines"><i></i><i></i><i></i></div></div></div>
-        <div class="project-info"><span class="status doing">Dalam pengembangan</span><h3>Kairolys</h3><p>Aplikasi musik desktop dengan fokus pada pengalaman pengguna, antarmuka yang konsisten, dan dukungan lintas platform.</p><div class="tags"><span>Desktop</span><span>UI Engineering</span><span>Web Technologies</span></div><a class="project-link" href="#contact">Tanyakan detail proyek →</a></div>
+      <article class="proj">
+        <div class="thumb t-light" aria-hidden="true"><div class="bar"><b>KAIROLYS</b><u></u><u></u><u></u></div><div class="tbody"><div class="ring"><em>K</em></div><div class="tline"><i></i><i></i></div></div></div>
+        <div class="proj-meta"><span class="num">02</span><div><b>KAIROLYS</b><small>APLIKASI MUSIK DESKTOP · DIKEMBANGKAN</small></div><a href="#contact" aria-label="Tanyakan detail proyek Kairolys">⟶</a></div>
+        <p class="proj-desc">Aplikasi musik desktop dengan antarmuka konsisten dan dukungan lintas platform.</p>
       </article>
-      <article class="project-card">
-        <div class="project-visual v-mint" aria-hidden="true"><div class="cubes"><i class="c1"></i><i class="c2"></i><i class="c3"></i></div></div>
-        <div class="project-info"><span class="status doing">Pengembangan mandiri</span><h3>Roblox Experiences</h3><p>Pengalaman interaktif di Roblox Studio: sistem gameplay, mekanik permainan, dan antarmuka pemain.</p><div class="tags"><span>Roblox Studio</span><span>Luau</span><span>Gameplay</span></div><a class="project-link" href="https://www.roblox.com/id/games/117924442282551/Steal-An-Eggs" target="_blank" rel="noopener noreferrer">Mainkan salah satu proyek ↗</a></div>
+      <article class="proj">
+        <div class="thumb t-game" aria-hidden="true"><div class="bar"><b>ROBLOX</b><u></u><u></u><u></u></div><div class="tbody"><div class="cubes"><i></i><i></i><i></i></div><h3>PLAY<br>&amp; CREATE</h3></div></div>
+        <div class="proj-meta"><span class="num">03</span><div><b>ROBLOX EXPERIENCES</b><small>GAME DEVELOPMENT · MANDIRI</small></div><a href="https://www.roblox.com/id/games/117924442282551/Steal-An-Eggs" target="_blank" rel="noopener noreferrer" aria-label="Mainkan salah satu proyek Roblox">⟶</a></div>
+        <p class="proj-desc">Sistem gameplay, mekanik permainan, dan antarmuka pemain di Roblox Studio.</p>
       </article>
     </div>
   </section>
 
-  <section class="wrap contact-wrap" id="contact">
-    <div class="contact-panel">
-      <h2>Punya ide atau proyek? Ayo ngobrol.</h2>
-      <p>Saya terbuka untuk diskusi, kolaborasi, dan kesempatan membangun sesuatu yang berguna.</p>
-      <div class="contact-actions"><a class="btn btn-light" id="contact-primary" href="https://www.roblox.com/id/games/117924442282551/Steal-An-Eggs" target="_blank" rel="noopener noreferrer">Lihat proyek Roblox <span>↗</span></a><a class="text-link" id="contact-secondary" href="#projects">Kembali ke proyek</a></div>
-      <div class="social-links" id="social-links" aria-label="Tautan sosial"></div>
-      <p class="contact-hint" id="contact-hint">Tambahkan email dan tautan sosial lewat <code>site-config.js</code>.</p>
+  <section class="trio wrap" id="about">
+    <div class="col">
+      <h2>PENDIDIKAN &amp; KEAHLIAN</h2>
+      <h4>PENDIDIKAN</h4>
+      <div class="edu"><div><b>S1 Informatika</b><small>Mahasiswa Informatika</small></div><em>KINI</em></div>
+      <div class="edu"><div><b>Proyek akademik IoT</b><small>Monitoring tegangan aki motor</small></div><em>KULIAH</em></div>
+      <h4>KEAHLIAN</h4>
+      <div class="chips"><span>HTML / CSS</span><span>JAVASCRIPT</span><span>PHP</span><span>MYSQL</span><span>ESP8266</span><span>JAVA</span><span>ANDROID</span><span>UI DESIGN</span><span>ROBLOX STUDIO</span><span>LUAU</span></div>
     </div>
+    <div class="col col-mid">
+      <h2>ALUR KERJA</h2>
+      <ol class="steps">
+        <li><span class="n">01</span><span class="ic">⌕</span><div><b>PAHAMI</b><p>Memahami kebutuhan, pengguna, dan tujuan proyek.</p></div></li>
+        <li><span class="n">02</span><span class="ic">✦</span><div><b>RANCANG</b><p>Menyusun konsep, alur, dan struktur solusi.</p></div></li>
+        <li><span class="n">03</span><span class="ic">&lt;/&gt;</span><div><b>BANGUN</b><p>Menulis kode yang rapi, responsif, dan mudah dirawat.</p></div></li>
+        <li><span class="n">04</span><span class="ic">✓</span><div><b>UJI</b><p>Mengecek fungsi dan tampilan di berbagai perangkat.</p></div></li>
+        <li><span class="n">05</span><span class="ic">➤</span><div><b>PERBAIKI &amp; RILIS</b><p>Menyempurnakan hasil, lalu meluncurkannya.</p></div></li>
+      </ol>
+    </div>
+    <aside class="col col-quote">
+      <span class="qm">“</span>
+      <p class="quote">Proyek yang baik bukan hanya soal teknologinya, tetapi masalah yang berhasil diselesaikan.</p>
+      <span class="sign">Prabu</span>
+      <p class="qfoot">MARI BUAT SESUATU YANG HEBAT BERSAMA. <i>✦</i></p>
+    </aside>
+  </section>
+
+  <section class="contact wrap" id="contact">
+    <div class="c-left">
+      <h2>MARI BEKERJA <i>✦</i><br>BERSAMA</h2>
+      <p>Saya terbuka untuk proyek dan kolaborasi baru. Mari buat sesuatu yang berguna.</p>
+      <a class="cta" id="cta-link" href="https://www.roblox.com/id/games/117924442282551/Steal-An-Eggs" target="_blank" rel="noopener noreferrer"><span>⟶</span> TERSEDIA UNTUK KOLABORASI</a>
+    </div>
+    <ul class="c-rows" id="contact-rows">
+      <li><span class="ic">◎</span><a href="https://www.roblox.com/id/games/117924442282551/Steal-An-Eggs" target="_blank" rel="noopener noreferrer">Proyek Roblox saya</a></li>
+      <li><span class="ic">⌖</span><span>Indonesia</span></li>
+    </ul>
+    <div class="laptop" aria-hidden="true"><div class="screen"><div class="wedge"></div><p>KITA BANGUN<br>PENGALAMAN<br>DIGITAL</p></div><div class="base"></div></div>
   </section>
 </main>
-<footer class="site-footer wrap"><a class="brand" href="#home">prabu<i>.</i></a><span>© <span id="current-year">2026</span> Prabu. Dibangun dengan HTML, CSS, dan JavaScript.</span><a href="#home" class="back-top">Kembali ke atas ↑</a></footer>
+<footer class="site-footer wrap"><span>© <span id="current-year">2026</span> PRABU</span><a href="#home">KEMBALI KE ATAS ↑</a></footer>
 </body>
 </html>
