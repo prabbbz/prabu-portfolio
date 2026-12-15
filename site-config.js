@@ -9,5 +9,5 @@ window.SITE_CONFIG = {
   githubUrl: "",
   instagramUrl: "",
   linkedinUrl: "",
-  robloxUrl: "https://www.roblox.com/id/games/117924442282551/Steal-An-Eggs"
+  robloxUrl: "https://roblox-prabbbz.vercel.app/"
 };

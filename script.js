@@ -14,11 +14,18 @@
   addEventListener('resize', fit);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 
-  // Video latar: berhenti jika pengguna memilih mengurangi gerakan
+  // Video latar: selalu diputar dan diulang, dipulihkan otomatis jika berhenti
   const video = $('.hero-video');
   if (video) {
-    if (reduce) video.pause();
-    else { const p = video.play(); if (p && p.catch) p.catch(() => {}); }
+    video.muted = true; video.defaultMuted = true; video.loop = true; video.playsInline = true;
+    const go = () => { if (video.paused || video.ended) { const p = video.play(); if (p && p.catch) p.catch(() => {}); } };
+    go();
+    ['pause', 'suspend', 'stalled', 'canplay', 'loadeddata'].forEach((ev) => video.addEventListener(ev, go));
+    video.addEventListener('ended', () => { video.currentTime = 0; go(); });
+    document.addEventListener('visibilitychange', go);
+    addEventListener('pageshow', go);
+    ['pointerdown', 'touchstart', 'keydown', 'scroll'].forEach((ev) => addEventListener(ev, go, { passive: true }));
+    setInterval(go, 2000);
   }
 
   const year = $('#current-year');
